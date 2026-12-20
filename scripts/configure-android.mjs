@@ -56,7 +56,18 @@ if (!manifestXml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
 
 fs.writeFileSync(manifestPath, manifestXml, 'utf8');
 
-// 3) Copy app icons (notification monochrome + adaptive foreground + mipmap launcher fallback)
+// 3) Copy app icons + FIX adaptive icon background color (beyaz ikon sorununu çözer)
+const valuesDir = path.join(androidDir, 'app/src/main/res/values');
+fs.mkdirSync(valuesDir, { recursive: true });
+fs.writeFileSync(
+  path.join(valuesDir, 'ic_launcher_background.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0F766E</color>
+</resources>\n`,
+  'utf8'
+);
+
 const drawableDir = path.join(androidDir, 'app/src/main/res/drawable');
 fs.mkdirSync(drawableDir, { recursive: true });
 const statSrc = path.join(root, 'assets/ic_stat_icon.png');
@@ -136,6 +147,7 @@ if (bpKeystorePath) {
 fs.writeFileSync(gradlePath, gradle, 'utf8');
 
 console.log('Android yapılandırması tamamlandı:');
+console.log('  - İkon arka plan rengi: #0F766E');
 console.log('  - ADMOB_APP_ID:', ADMOB_APP_ID);
 console.log('  - versionCode:', APP_VERSION_CODE, '| versionName:', APP_VERSION_NAME);
 console.log('  - targetSdkVersion: 36 (Android 16)');
