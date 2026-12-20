@@ -1,0 +1,12 @@
+node_modules/
+android/
+ios/
+dist/
+*.jks
+*.keystore
+*.base64
+*.aab
+*.apk
+.DS_Store
+Thumbs.db
+www/native-bridge.js
