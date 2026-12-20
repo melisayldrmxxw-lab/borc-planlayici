@@ -12,7 +12,7 @@
  */
 export const APP_CONFIG = {
   appName: 'Borç Planlayıcı',
-  packageId: 'com.ornek.borcplanlayici',
+  packageId: 'com.melisayldrm.borcplanlayici',
   version: '1.0.0',
 
   // Google Play Console'da tanımlayacağın tek seferlik (non-consumable) ürün kimliği
