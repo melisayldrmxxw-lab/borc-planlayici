@@ -237,7 +237,7 @@ class BorcNativeBridge {
         return {
           ok: false,
           message:
-            'Ürün Google Play'de henüz bulunamadı. Play Console'da "' +
+            'Ürün Google Play\'de henüz bulunamadı. Play Console\'da "' +
             APP_CONFIG.proProductId +
             '" kimlikli tek seferlik ürünü oluşturup lisans test hesabıyla deneyin.',
         };
@@ -249,7 +249,7 @@ class BorcNativeBridge {
         }
         return { ok: false, message: err.message || 'Satın alma başlatılamadı.' };
       }
-      return { ok: true, message: 'Satın alma isteği Google Play'e iletildi.' };
+      return { ok: true, message: 'Satın alma isteği Google Play\'e iletildi.' };
     } catch (err) {
       return { ok: false, message: (err && err.message) || 'Satın alma hatası oluştu.' };
     }
