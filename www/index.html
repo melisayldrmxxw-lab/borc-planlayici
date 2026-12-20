@@ -4,25 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
   <title>Borç Planlayıcı</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=gFb4yILAAXgTfKIyeOLXjTozsntRv-kkcDP2bCfb5BnPIYsoYn2r29jdwRXcIbjEh_9R-xE8ZcrAFY8dRcaTr-_6lfGQ_FjTukp4CG4HMYN8tWla1FqgxX1rjf2lw1cH912VMFFH4QCGhTQoF4YHRAwF4_n0yVyQPOX5Ev-bev96xhEGnoEr-Qh-TlJjBTcsxKfrJGICgG3G-OGqIt2tJVowi_tPHSiu0yAjzUdMUEK15RB-j8tfG-UbYgTa-xVTUlw0sYz3TBz1wpVao93ErAq6qGgsfVuLXUxOumDHdr2cwjhPNR6XrEIk9oc_IiI0" charset="UTF-8"></script><style>
+  <style>
     :root {
-      --bg: #F4F7F6;
+      --bg: #F1F5F9;
       --surface: #FFFFFF;
-      --surface-2: #EEF3F1;
+      --surface-2: #F8FAFC;
       --text: #0F172A;
       --muted: #64748B;
       --border: #E2E8F0;
       --primary: #0D9488;
       --primary-dark: #0F766E;
       --primary-soft: #CCFBF1;
+      --indigo: #4F46E5;
+      --indigo-soft: #E0E7FF;
       --amber: #D97706;
       --amber-soft: #FEF3C7;
       --coral: #E11D48;
       --coral-soft: #FFE4E6;
-      --pro-grad-1: #0D9488;
-      --pro-grad-2: #0F766E;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
+      --radius: 18px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --ad-banner-height: 0px;
@@ -39,11 +39,13 @@
       --primary: #14B8A6;
       --primary-dark: #0D9488;
       --primary-soft: rgba(20, 184, 166, 0.16);
+      --indigo: #818CF8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
       --amber: #FBBF24;
       --amber-soft: rgba(251, 191, 36, 0.14);
       --coral: #FB7185;
       --coral-soft: rgba(251, 113, 133, 0.16);
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -55,14 +57,16 @@
       color: var(--text);
       line-height: 1.45;
       padding-top: var(--safe-top);
-      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--ad-banner-height) + 18px);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--ad-banner-height) + 22px);
     }
 
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--surface);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -70,147 +74,72 @@
       justify-content: space-between;
       gap: 10px;
     }
+    html.dark .app-header { background: rgba(19,28,46,0.92); }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #0D9488, #0F766E);
+      display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 900;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
     }
 
     .badge-pro {
-      border: none;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #fff;
+      border: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff;
       box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
     }
-
-    .badge-pro.active {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      box-shadow: none;
-    }
+    .badge-pro.active { background: var(--primary-soft); color: var(--primary-dark); box-shadow: none; }
     html.dark .badge-pro.active { color: var(--primary); }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    .hero-card {
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 55%, #14B8A6 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.28);
+    }
+    .hero-label { font-size: 12px; opacity: 0.88; font-weight: 600; }
+    .hero-value { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; margin: 4px 0 8px; }
+    .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); }
+    .hero-mini-label { font-size: 10px; opacity: 0.85; }
+    .hero-mini-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
+    .card-title { font-size: 14px; font-weight: 800; color: var(--text); margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 10px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-    .kpi-value { font-size: 19px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 18px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .progress-wrap {
-      height: 12px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), #2DD4BF);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .progress-wrap { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #2DD4BF); border-radius: 999px; transition: width 0.35s ease; }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
     .pill-teal { background: var(--primary-soft); color: var(--primary-dark); }
     html.dark .pill-teal { color: var(--primary); }
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
     .pill-amber { background: var(--amber-soft); color: var(--amber); }
     .pill-coral { background: var(--coral-soft); color: var(--coral); }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      border: none; border-radius: 12px; padding: 11px 15px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s ease;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-amber { background: #D97706; color: #fff; }
@@ -219,363 +148,126 @@
     .btn-block { width: 100%; }
 
     .debt-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px;
+      background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px;
     }
-    .debt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .debt-name { font-weight: 700; font-size: 15px; }
-    .debt-meta { font-size: 12px; color: var(--muted); }
-    .debt-balance { font-weight: 800; font-size: 16px; text-align: right; white-space: nowrap; }
-    .debt-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .debt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .debt-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .debt-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .debt-dates { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .debt-balance { font-weight: 900; font-size: 16px; text-align: right; white-space: nowrap; }
+    .debt-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 9px; }
 
-    .rem-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px dashed var(--border);
-      gap: 8px;
+    .alert-box {
+      border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; margin-bottom: 12px;
+      border: 1px solid transparent;
     }
+    .alert-coral { background: var(--coral-soft); color: var(--coral); border-color: rgba(225,29,72,0.2); }
+    .alert-teal { background: var(--primary-soft); color: var(--primary-dark); border-color: rgba(13,148,136,0.2); }
+    html.dark .alert-teal { color: var(--primary); }
+
+    .rem-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
     .rem-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .strategy-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .strategy-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .strategy-btn {
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
-      text-align: left;
-      font-weight: 700;
-      font-size: 13px;
+      border: 2px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 14px; padding: 11px; cursor: pointer; text-align: left; font-weight: 800; font-size: 13px;
     }
-    .strategy-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
+    .strategy-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
     html.dark .strategy-btn.active { color: var(--primary); }
     .strategy-btn small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+    .seg-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .seg-btn.active { background: var(--primary); color: #fff; }
 
     .range-row { margin: 10px 0 14px; }
     .range-row input[type="range"] { width: 100%; accent-color: var(--primary); }
 
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
+    th, td { padding: 8px 5px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
     th { color: var(--muted); font-weight: 700; font-size: 11px; }
 
-    .pro-banner {
-      background: linear-gradient(135deg, var(--pro-grad-1), var(--pro-grad-2));
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
-    }
-    .pro-banner h3 { margin: 0 0 6px; font-size: 16px; }
-    .pro-banner p { margin: 0 0 12px; font-size: 13px; opacity: 0.94; }
-    .pro-banner .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
     .ad-status-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 9px 12px; margin-bottom: 12px; font-size: 12px; gap: 8px;
     }
 
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(var(--safe-bottom) + var(--ad-banner-height));
-      height: var(--nav-height);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 40;
-      padding: 4px 4px 6px;
-      transition: bottom 0.15s ease;
+      position: fixed; left: 0; right: 0; bottom: calc(var(--safe-bottom) + var(--ad-banner-height));
+      height: var(--nav-height); background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40; padding: 4px 4px 6px;
     }
-
     .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      border-radius: 10px;
+      border: none; background: transparent; color: var(--muted); font-size: 10.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
     }
     .nav-btn .ico { font-size: 19px; line-height: 1; }
     .nav-btn.active { color: var(--primary); }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100;
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
 
     .modal {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 18px;
-      border: 1px solid var(--border);
+      width: 100%; max-width: 490px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border-radius: 22px; padding: 18px; border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     }
-
     .modal h3 { margin: 0 0 12px; font-size: 17px; }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .field-hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
     .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px;
     }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
+    .cc-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 12px;
     }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--primary); margin-top: 1px; flex-shrink: 0; }
+
+    .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
     .setting-row:last-child { border-bottom: none; }
     .setting-row strong { display: block; font-size: 14px; }
     .setting-row span { font-size: 12px; color: var(--muted); }
 
+    .pro-banner {
+      background: linear-gradient(135deg, #0D9488, #0F766E); color: #fff;
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .pro-banner h3 { margin: 0 0 6px; font-size: 16px; }
+    .pro-banner p { margin: 0 0 12px; font-size: 13px; opacity: 0.94; }
+
     .toast {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
+      position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--ad-banner-height) + 14px);
-      background: #0F172A;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 150;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-      display: none;
-      max-width: 92vw;
-      text-align: center;
+      background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 150; display: none; max-width: 92vw; text-align: center;
     }
     html.dark .toast { background: #F1F5F9; color: #0F172A; }
     .toast.show { display: block; }
 
-    .chart-wrap { width: 100%; overflow: hidden; }
     .donut-layout { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .legend-list { flex: 1; min-width: 150px; }
     .legend-item { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; gap: 8px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
 
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 22px 16px;
-    }
-    .empty-icon {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 10px;
-      border-radius: 16px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-    }
-    html.dark .empty-icon { color: var(--primary); }
-    .empty-state h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .empty-state p {
-      margin: 0 auto 14px;
-      max-width: 300px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .empty-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* First-launch Onboarding Guide */
-    .onboarding-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + var(--ad-banner-height) + 16px);
-    }
-    .onboarding-backdrop.open { display: flex; }
-
-    .onboarding-card {
-      width: 100%;
-      max-width: 420px;
-      max-height: 100%;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      animation: obPop 0.22s ease;
-    }
-    @keyframes obPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .ob-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ob-skip {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .ob-skip:active { background: var(--surface-2); }
-
-    .ob-visual {
-      width: 74px;
-      height: 74px;
-      margin: 2px auto 0;
-      border-radius: 22px;
-      background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
-      display: grid;
-      place-items: center;
-      font-size: 36px;
-      border: 1px solid var(--border);
-    }
-    .ob-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .ob-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
-      text-align: center;
-      color: var(--muted);
-    }
-    .ob-highlights {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.45;
-    }
-    .ob-highlight-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .ob-highlight-dot {
-      color: var(--primary);
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .ob-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      padding-top: 2px;
-    }
-    .ob-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-    .ob-dot.active {
-      width: 24px;
-      background: var(--primary);
-    }
-    .ob-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .ob-actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .empty-state { text-align: center; padding: 24px 16px; }
+    .empty-icon { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; background: var(--primary-soft); color: var(--primary-dark); display: grid; place-items: center; font-size: 26px; }
+    .empty-state h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .empty-state p { margin: 0 auto 14px; max-width: 310px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -585,71 +277,60 @@
       <div class="brand-icon">₺</div>
       <div>
         <div>Borç Planlayıcı</div>
-        <div style="font-size:10px; font-weight:600; color:var(--muted);">%100 Telefonda · Gizlilik Odaklı</div>
+        <div style="font-size:10px; font-weight:600; color:var(--muted);">%100 Telefonda · Gizli &amp; Güvenli</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button id="headerProBtn" class="badge-pro" onclick="openProModal()">★ Reklamları Kaldır</button>
-    </div>
+    <button id="headerProBtn" class="badge-pro" onclick="openProModal()">★ Pro</button>
   </header>
 
   <main class="container">
     <!-- TAB 1: ÖZET -->
     <section id="tab-overview" class="tab-panel active">
       <div id="freeAdStrip" class="ad-status-strip" style="display:none;">
-        <span id="adStripText">Ücretsiz sürüm (reklam destekli)</span>
+        <span id="adStripText">Ücretsiz sürüm</span>
         <button class="btn btn-amber btn-sm" onclick="watchAdForBannerFree()">Reklam İzle · 24s Bannersız</button>
+      </div>
+
+      <div id="heroDebtCard" class="hero-card">
+        <div class="hero-label">Güncel Kalan Toplam Borç</div>
+        <div class="hero-value" id="kpiTotalDebt">0,00 ₺</div>
+        <div class="progress-wrap" style="background:rgba(255,255,255,0.22); border:none; height:8px;">
+          <div class="progress-bar" id="overallProgressBar" style="width:0%; background:#FCD34D;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.92;">
+          <span id="progressPaidLabel">Ödenen: 0,00 ₺</span>
+          <span id="progressPercentPill">%0 tamamlandı</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-mini-label">Aylık Zorunlu</div>
+            <div class="hero-mini-val" id="kpiMinMonthly">0,00 ₺</div>
+          </div>
+          <div>
+            <div class="hero-mini-label">Borca Kalan Bütçe</div>
+            <div class="hero-mini-val" id="kpiAvailableBudget">-</div>
+          </div>
+          <div>
+            <div class="hero-mini-label">Tahmini Bitiş</div>
+            <div class="hero-mini-val" id="kpiPayoffMonths">-</div>
+          </div>
+        </div>
       </div>
 
       <div id="emptyOverviewCard" class="card empty-state" style="display:none;">
         <div class="empty-icon">✨</div>
-        <h3>Henüz Borç Eklenmedi</h3>
-        <p>Tüm verileriniz yalnızca bu telefonda saklanır. İlk borcunuzu ekleyerek ödeme planınızı ve grafiklerinizi oluşturun.</p>
-        <div class="empty-actions">
+        <h3>Finansal Planına Başla</h3>
+        <p>İlk borcunu veya aylık gelir/giderlerini ekleyerek sana özel ödeme planını oluştur.</p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ İlk Borcunu Ekle</button>
-          <button class="btn btn-secondary btn-sm" onclick="openOnboarding(true)">Rehberi Gör</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Kalan Toplam Borç</div>
-          <div class="kpi-value" id="kpiTotalDebt">0 ₺</div>
-          <div class="kpi-sub" id="kpiDebtCount">0 aktif borç</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Bu Ay Ödenen</div>
-          <div class="kpi-value" id="kpiPaidMonth" style="color:var(--primary);">0 ₺</div>
-          <div class="kpi-sub" id="kpiMonthTarget">Hedef: 0 ₺</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Aylık Asgari</div>
-          <div class="kpi-value" id="kpiMinMonthly">0 ₺</div>
-          <div class="kpi-sub">Toplam minimum taksit</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Tahmini Bitiş</div>
-          <div class="kpi-value" id="kpiPayoffMonths">-</div>
-          <div class="kpi-sub" id="kpiPayoffDate">Plan sekmesinden ayarla</div>
+          <button class="btn btn-secondary btn-sm" onclick="switchTab('budget')">Gelir / Gider Gir</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Toplam İlerleme</span>
-          <span class="pill pill-teal" id="progressPercentPill">%0</span>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" id="overallProgressBar" style="width:0%;"></div></div>
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-          <span id="progressPaidLabel">Ödenen: 0 ₺</span>
-          <span id="progressInitialLabel">Başlangıç: 0 ₺</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Yaklaşan Ödeme Hatırlatıcıları</span>
-          <button class="btn btn-secondary btn-sm" onclick="switchTab('payments')">Takibe Git</button>
+          <span>Yaklaşan Son Ödeme ve Ekstreler</span>
+          <button class="btn btn-secondary btn-sm" onclick="switchTab('debts')">Borçlara Git</button>
         </div>
         <div id="upcomingRemindersList"></div>
       </div>
@@ -661,10 +342,10 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Borç Azalma Eğrisi (Seçili Plan)</span>
+          <span>Borç Azalma Eğrisi</span>
           <span class="pill pill-teal" id="chartStrategyPill">Çığ</span>
         </div>
-        <div class="chart-wrap" id="lineChartArea"></div>
+        <div id="lineChartArea"></div>
       </div>
     </section>
 
@@ -672,50 +353,69 @@
     <section id="tab-debts" class="tab-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <div>
-          <h2 style="margin:0; font-size:18px;">Borçlarım</h2>
-          <div style="font-size:12px; color:var(--muted);">Tüm veriler yalnızca bu telefonda saklanır</div>
+          <h2 style="margin:0; font-size:18px;">Borçlarım &amp; Ödemeler</h2>
+          <div style="font-size:12px; color:var(--muted);" id="activeMonthBadge">Aralık 2026</div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ Borç Ekle</button>
       </div>
       <div id="debtsList"></div>
     </section>
 
-    <!-- TAB 3: BU AY ÖDEDİM -->
-    <section id="tab-payments" class="tab-panel">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <div class="kpi-label">Aktif Dönem</div>
-          <div style="font-size:18px; font-weight:800;" id="activeMonthLabel">Aralık 2026</div>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-secondary btn-sm" onclick="shiftMonth(-1)">◀</button>
-          <button class="btn btn-secondary btn-sm" onclick="shiftMonth(1)">▶</button>
+    <!-- TAB 3: BÜTÇE (GELİR & GİDER) -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Aylık Net Gelir</span></div>
+        <div class="field" style="margin-bottom:6px;">
+          <label>Eline Geçen Toplam Aylık Gelir (₺)</label>
+          <input id="monthlyIncomeInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Örn: 45000,50" onchange="saveIncome()" />
+          <div class="field-hint">Maaş, ek gelir ve düzenli kazançlarının toplamını kuruşlu girebilirsin.</div>
         </div>
       </div>
-      <div id="monthlyChecklist"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Sabit Giderler (Kredi/Kart Hariç)</span>
+          <button class="btn btn-primary btn-sm" onclick="openExpenseModal()">+ Gider Ekle</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          Kira, elektrik/su/doğalgaz faturaları, mutfak masrafı, ulaşım gibi borç dışı aylık zorunlu harcamaların.
+        </p>
+        <div id="expensesList"></div>
+      </div>
+
+      <div class="card" id="budgetSummaryCard">
+        <div class="card-title"><span>Aylık Nakit Dengesi</span></div>
+        <div class="rem-row"><span>Toplam Gelir</span><strong id="bsIncome">0,00 ₺</strong></div>
+        <div class="rem-row"><span>Sabit Giderler</span><strong id="bsExpenses" style="color:var(--coral);">-0,00 ₺</strong></div>
+        <div class="rem-row"><span>Borçların Asgari/Taksitleri</span><strong id="bsMinDebts" style="color:var(--amber);">-0,00 ₺</strong></div>
+        <div class="rem-row" style="font-size:15px;"><span><strong>Borçlara Dağıtılabilir Kalan</strong></span><strong id="bsRemaining">0,00 ₺</strong></div>
+        <div id="budgetAdviceArea" style="margin-top:12px;"></div>
+      </div>
     </section>
 
-    <!-- TAB 4: PLAN (KARTOPU vs ÇIĞ) -->
+    <!-- TAB 4: AKILLI PLAN -->
     <section id="tab-plan" class="tab-panel">
       <div class="card">
         <div class="card-title"><span>Ödeme Stratejisi</span></div>
         <div class="strategy-toggle">
           <button id="btnSnowball" class="strategy-btn" onclick="setStrategy('snowball')">
             Kartopu (Snowball)
-            <small>En küçük bakiyeyi önce bitir</small>
+            <small>En küçük borcu önce kapatıp alan aç</small>
           </button>
           <button id="btnAvalanche" class="strategy-btn active" onclick="setStrategy('avalanche')">
             Çığ (Avalanche)
-            <small>En yüksek faizi önce bitir</small>
+            <small>En yüksek faizli borcu önce bitir</small>
           </button>
         </div>
+
+        <div id="planBudgetNotice"></div>
 
         <div class="range-row">
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
             <span>Aylık Ekstra Ödeme</span>
-            <span id="extraPaymentLabel" style="color:var(--primary);">0 ₺</span>
+            <span id="extraPaymentLabel" style="color:var(--primary);">0,00 ₺</span>
           </div>
-          <input id="extraPaymentSlider" type="range" min="0" max="25000" step="250" value="0" oninput="onExtraChange(this.value)" />
+          <input id="extraPaymentSlider" type="range" min="0" max="50000" step="250" value="0" oninput="onExtraChange(this.value)" />
         </div>
 
         <div class="kpi-grid" style="margin-bottom:0;">
@@ -732,264 +432,217 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Excel / CSV Dışa Aktarma</span>
+          <span>Excel / CSV Dışa Aktar</span>
           <span class="pill pill-amber" id="csvExportBadge">Reklam İzle veya Pro</span>
         </div>
-        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
-          Türkçe karakter (UTF-8) uyumlu amortisman tablosunu Excel'de açılabilir CSV olarak indir.
-        </p>
-        <button class="btn btn-primary btn-block" id="btnExportCsv" onclick="handleCsvExport()">
-          Excel / CSV İndir
-        </button>
+        <button class="btn btn-primary btn-block" onclick="handleCsvExport()">Excel / CSV İndir</button>
       </div>
 
       <div class="card">
         <div class="card-title"><span>İlk 12 Ay Ödeme Planı</span></div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>Ay</th>
-                <th>Ödeme</th>
-                <th>Anapara</th>
-                <th>Faiz</th>
-                <th>Kalan</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Ay</th><th>Ödeme</th><th>Anapara</th><th>Faiz</th><th>Kalan</th></tr></thead>
             <tbody id="amortizationBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: AYARLAR & GİZLİLİK -->
+    <!-- TAB 5: AYARLAR -->
     <section id="tab-settings" class="tab-panel">
-      <div class="pro-banner" id="settingsProCard">
+      <div class="pro-banner">
         <h3 id="settingsProTitle">Reklamsız Pro Sürüm</h3>
-        <p id="settingsProDesc">Tek seferlik ödemeyle banner, geçiş ve ödüllü reklamların tamamını ömür boyu kaldır. Verilerin yine %100 cihazında kalır.</p>
-        <div class="btn-row">
+        <p id="settingsProDesc">Tek seferlik ödemeyle tüm reklamları ömür boyu kaldır.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" id="settingsBuyProBtn" style="background:#fff; color:#0F766E;" onclick="openProModal()">Reklamları Kaldır</button>
-          <button class="btn" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="handleRestorePurchases()">Satın Almayı Geri Yükle</button>
+          <button class="btn" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="handleRestorePurchases()">Geri Yükle</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title"><span>Görünüm ve Hatırlatıcılar</span></div>
         <div class="setting-row">
-          <div>
-            <strong>Karanlık Tema</strong>
-            <span>Göz yormayan gece modu</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="themeToggleBtn" onclick="toggleTheme()">Aç / Kapat</button>
+          <div><strong>Karanlık Tema</strong><span>Gece modu</span></div>
+          <button class="btn btn-secondary btn-sm" onclick="toggleTheme()">Aç / Kapat</button>
         </div>
         <div class="setting-row">
-          <div>
-            <strong>Ödeme Hatırlatıcısı (Gün)</strong>
-            <span>Vade gününden kaç gün önce bildirim gelsin?</span>
-          </div>
+          <div><strong>Hatırlatıcı Süresi</strong><span>Son ödemeden kaç gün önce?</span></div>
           <select id="notifyDaysSelect" onchange="saveNotifySettings()" style="width:92px; padding:7px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-            <option value="1">1 gün</option>
-            <option value="2">2 gün</option>
-            <option value="3" selected>3 gün</option>
-            <option value="5">5 gün</option>
-            <option value="7">7 gün</option>
+            <option value="1">1 gün</option><option value="2">2 gün</option><option value="3" selected>3 gün</option><option value="5">5 gün</option><option value="7">7 gün</option>
           </select>
         </div>
         <div class="setting-row">
-          <div>
-            <strong>Yerel Bildirim Testi</strong>
-            <span>Çevrimdışı Android bildirimini dene</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="handleTestNotification()">Test Et</button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Takvim Dosyası (.ics)</strong>
-            <span>Google Takvim'e ödeme günlerini aktar</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="exportIcs()">.ics İndir</button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Kullanım Rehberi</strong>
-            <span>İlk açılıştaki yol göstericiyi tekrar aç</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="openOnboarding(true)">Rehberi Aç</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Veri Yedekleme & Gizlilik</span></div>
-        <div class="setting-row">
-          <div>
-            <strong>JSON Yedek İndir</strong>
-            <span>Telefon değiştirirken verilerini taşı</span>
-          </div>
+          <div><strong>JSON Yedek Al</strong><span>Verilerini indir</span></div>
           <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Yedekle</button>
         </div>
         <div class="setting-row">
-          <div>
-            <strong>JSON Yedek Geri Yükle</strong>
-            <span>Önceden aldığın yedeği içe aktar</span>
-          </div>
-          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-            Dosya Seç
-            <input type="file" accept="application/json" style="display:none;" onchange="importJsonBackup(event)" />
-          </label>
-        </div>
-        <div class="setting-row" id="consentRow">
-          <div>
-            <strong>Reklam Gizlilik Tercihleri (UMP)</strong>
-            <span>AB/AEA kullanıcıları için onay ayarları</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="handlePrivacyOptions()">Düzenle</button>
+          <div><strong>JSON Yedek Yükle</strong><span>Önceki yedeği geri al</span></div>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Dosya Seç<input type="file" accept="application/json" style="display:none;" onchange="importJsonBackup(event)" /></label>
         </div>
         <div class="setting-row">
-          <div>
-            <strong>Gizlilik Politikası</strong>
-            <span>Verilerin nasıl işlendiğini görüntüle</span>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Görüntüle</button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <strong>Tüm Verileri Sıfırla</strong>
-            <span>Telefondaki tüm kayıtları kalıcı olarak sil</span>
-          </div>
+          <div><strong>Tüm Verileri Sıfırla</strong><span>Kalıcı olarak sil</span></div>
           <button class="btn btn-danger btn-sm" onclick="resetAllData()">Sil</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')"><span class="ico">📊</span><span>Özet</span></button>
     <button class="nav-btn" data-tab="debts" onclick="switchTab('debts')"><span class="ico">💳</span><span>Borçlar</span></button>
-    <button class="nav-btn" data-tab="payments" onclick="switchTab('payments')"><span class="ico">✅</span><span>Ödedim</span></button>
+    <button class="nav-btn" data-tab="budget" onclick="switchTab('budget')"><span class="ico">💰</span><span>Bütçe</span></button>
     <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')"><span class="ico">📈</span><span>Plan</span></button>
     <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>Ayarlar</span></button>
   </nav>
 
-  <!-- DEBT CRUD MODAL -->
+  <!-- BORÇ EKLE/DÜZENLE MODAL -->
   <div id="debtModal" class="modal-backdrop">
     <div class="modal">
-      <h3 id="debtModalTitle">Borç Ekle</h3>
+      <h3 id="debtModalTitle">Yeni Borç Ekle</h3>
       <input type="hidden" id="debtId" />
       <div class="field">
         <label>Borç Adı</label>
-        <input id="debtName" type="text" placeholder="Örn: Kredi Kartı A" />
+        <input id="debtName" type="text" placeholder="Örn: Bonus Kredi Kartı" />
       </div>
       <div class="field">
-        <label>Kategori</label>
-        <select id="debtCategory">
+        <label>Borç Türü</label>
+        <select id="debtCategory" onchange="onCategoryChange()">
           <option value="Kredi Kartı">Kredi Kartı</option>
           <option value="İhtiyaç Kredisi">İhtiyaç Kredisi</option>
-          <option value="Taşıt / Konut">Taşıt / Konut</option>
-          <option value="Elden / Aile">Elden / Aile</option>
+          <option value="Taşıt / Konut">Taşıt / Konut Kredisi</option>
+          <option value="Elden / Aile">Elden / Aile Borcu</option>
           <option value="Diğer">Diğer</option>
         </select>
       </div>
+
+      <div id="creditCardOptions" class="cc-box">
+        <label class="check-row">
+          <input type="checkbox" id="ccFullPay" onchange="onCategoryChange(); updateCcMinEstimate();" />
+          <span><strong>Bu ay ekstrenin tamamını kapatacağım</strong><br><span style="color:var(--muted); font-size:11px;">İşaretlersen faiz oranı gizlenir ve 0 kabul edilir.</span></span>
+        </label>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Hesap Kesim Günü</label>
+            <input id="ccCutoffDay" type="number" min="1" max="31" value="15" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Asgari Oranı (%)</label>
+            <select id="ccMinRate" onchange="updateCcMinEstimate()">
+              <option value="20">%20 (Standart)</option>
+              <option value="40">%40 (Yüksek Limit)</option>
+            </select>
+          </div>
+        </div>
+        <div id="ccMinPreview" style="margin-top:8px; font-size:12px; font-weight:700; color:var(--primary-dark);"></div>
+      </div>
+
       <div class="field-row">
         <div class="field">
-          <label>Kalan Bakiye (₺)</label>
-          <input id="debtBalance" type="number" step="0.01" min="0" placeholder="25000" />
+          <label>Güncel Kalan Borç (₺)</label>
+          <input id="debtBalance" type="number" inputmode="decimal" step="0.01" min="0" placeholder="2500,75" oninput="updateCcMinEstimate()" />
+          <div class="field-hint">Şu an ödemen gereken güncel borç miktarı.</div>
         </div>
         <div class="field">
-          <label>Başlangıç Tutarı (₺)</label>
-          <input id="debtInitial" type="number" step="0.01" min="0" placeholder="35000" />
+          <label>Toplam / İlk Borç (₺)</label>
+          <input id="debtInitial" type="number" inputmode="decimal" step="0.01" min="0" placeholder="3500,00" />
+          <div class="field-hint">İlk aldığındaki toplam tutar (boşsa güncel borç alınır).</div>
         </div>
       </div>
+
+      <div id="interestRow" class="field">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <label style="margin:0;">Faiz Oranı (%)</label>
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="rateTypeMonthly" onclick="setRateType('monthly')">Aylık</button>
+            <button type="button" class="seg-btn" id="rateTypeYearly" onclick="setRateType('yearly')">Yıllık</button>
+          </div>
+        </div>
+        <input id="debtRate" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Örn: 4,25" />
+        <div class="field-hint" id="rateHint">Yıllık seçersen sistem otomatik olarak aylık karşılığına çevirir.</div>
+      </div>
+
       <div class="field-row">
         <div class="field">
-          <label>Aylık Faiz (%)</label>
-          <input id="debtRate" type="number" step="0.01" min="0" placeholder="4.25" />
+          <label>Aylık Asgari / Taksit (₺)</label>
+          <input id="debtMin" type="number" inputmode="decimal" step="0.01" min="0" placeholder="500,15" />
+          <div class="field-hint">Her ay ödenmesi gereken en düşük zorunlu tutar.</div>
         </div>
         <div class="field">
-          <label>Aylık Asgari (₺)</label>
-          <input id="debtMin" type="number" step="0.01" min="0" placeholder="2500" />
+          <label>Son Ödeme Günü</label>
+          <input id="debtDueDay" type="number" min="1" max="31" value="25" />
+          <div class="field-hint">Ayın 1–31 arası günü.</div>
         </div>
       </div>
-      <div class="field">
-        <label>Son Ödeme Günü (Ayın 1–28'i)</label>
-        <input id="debtDueDay" type="number" min="1" max="28" value="15" />
-      </div>
-      <div style="display:flex; gap:8px; margin-top:14px;">
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
         <button class="btn btn-secondary btn-block" onclick="closeModal('debtModal')">Vazgeç</button>
         <button class="btn btn-primary btn-block" onclick="saveDebt()">Kaydet</button>
       </div>
     </div>
   </div>
 
-  <!-- PRO UPGRADE MODAL -->
+  <!-- HIZLI BORÇ GÜNCELLEME (HARCAMA EKLEME) MODAL -->
+  <div id="quickUpdateModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="quTitle">Borç Güncelle</h3>
+      <input type="hidden" id="quDebtId" />
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">Yeni harcama yaptıysan veya ödeme yaptıysan güncel toplam borcunu veya eklenecek harcama tutarını gir.</p>
+      <div class="field">
+        <label>Yeni Harcama Ekle (+ ₺)</label>
+        <input id="quAddAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Örn: 350,50" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-block" onclick="closeModal('quickUpdateModal')">Vazgeç</button>
+        <button class="btn btn-primary btn-block" onclick="applyQuickExpense()">Borca Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GİDER EKLE MODAL -->
+  <div id="expenseModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Sabit Gider Ekle</h3>
+      <div class="field">
+        <label>Gider Adı</label>
+        <input id="expName" type="text" placeholder="Örn: Kira, Elektrik, Mutfak" />
+      </div>
+      <div class="field">
+        <label>Aylık Tutar (₺)</label>
+        <input id="expAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Örn: 12500,50" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-block" onclick="closeModal('expenseModal')">Vazgeç</button>
+        <button class="btn btn-primary btn-block" onclick="saveExpense()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO MODAL -->
   <div id="proModal" class="modal-backdrop">
     <div class="modal">
       <h3>★ Reklamsız Pro Sürüm</h3>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Tek seferlik ödeme ile aboneliğe girmeden ömür boyu reklamsız kullan:
-      </p>
-      <ul style="font-size:13px; padding-left:18px; margin:0 0 14px; line-height:1.8;">
-        <li>Alt banner, geçiş ve ödüllü reklamların <strong>tamamı kapanır</strong></li>
-        <li>Excel / CSV dışa aktarma <strong>anında ve reklamsız</strong> çalışır</li>
-        <li>AdMob SDK başlatılmaz — maksimum hız ve pil tasarrufu</li>
-        <li>Telefon değiştirdiğinde <em>Satın Almayı Geri Yükle</em> ile devam et</li>
-      </ul>
-      <div id="proPriceHint" style="background:var(--primary-soft); color:var(--primary-dark); padding:10px 12px; border-radius:12px; font-weight:800; text-align:center; margin-bottom:14px;">
-        Tek Seferlik Satın Alma
-      </div>
+      <p style="font-size:13px; color:var(--muted);">Tek seferlik ödemeyle banner, geçiş ve ödüllü reklamların tamamını ömür boyu kaldır.</p>
+      <div id="proPriceHint" style="background:var(--primary-soft); color:var(--primary-dark); padding:10px; border-radius:12px; font-weight:800; text-align:center; margin-bottom:14px;">Tek Seferlik Satın Alma</div>
       <div id="proModalButtons" style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn btn-primary btn-block" onclick="handlePurchasePro()">Reklamları Kaldır (Satın Al)</button>
-        <button class="btn btn-secondary btn-block" onclick="handleRestorePurchases()">Satın Almayı Geri Yükle</button>
+        <button class="btn btn-primary btn-block" onclick="handlePurchasePro()">Reklamları Kaldır</button>
         <button class="btn btn-secondary btn-block" onclick="closeModal('proModal')">Kapat</button>
       </div>
     </div>
   </div>
 
-  <!-- PRIVACY MODAL -->
-  <div id="privacyModal" class="modal-backdrop">
-    <div class="modal">
-      <h3>Gizlilik Politikası Özeti</h3>
-      <p style="font-size:13px; line-height:1.6;">
-        <strong>1. Finansal Veriler Yalnızca Cihazda:</strong> Girdiğiniz borç tutarları, faiz oranları, ödeme kayıtları ve takvim hatırlatıcıları yalnızca telefonunuzun yerel depolama alanında (localStorage) tutulur; hiçbir sunucuya gönderilmez ve bankacılık bilginiz istenmez.
-      </p>
-      <p style="font-size:13px; line-height:1.6;">
-        <strong>2. Ücretsiz Sürümde Reklamlar:</strong> Reklam destekli ücretsiz sürümde Google AdMob SDK'sı reklam sunumu ve ölçümü için reklam kimliği (AD_ID), yaklaşık IP konumu ve tanılama verilerini işleyebilir.
-      </p>
-      <p style="font-size:13px; line-height:1.6;">
-        <strong>3. Ücretli (Pro) Sürüm:</strong> Tek seferlik <em>Reklamları Kaldır</em> satın alımı Google Play Faturalandırma tarafından işlenir; kart bilgileriniz geliştiriciye ulaşmaz. Satın alma doğrulandığında AdMob SDK'sı başlatılmaz.
-      </p>
-      <button class="btn btn-primary btn-block" onclick="closeModal('privacyModal')">Anladım</button>
-    </div>
-  </div>
-
-  <!-- ONBOARDING GUIDE MODAL -->
-  <div id="onboardingModal" class="onboarding-backdrop" role="dialog" aria-modal="true" aria-labelledby="obTitle">
-    <div class="onboarding-card">
-      <div class="ob-top">
-        <span class="pill pill-teal" id="obStepBadge">Adım 1 / 4</span>
-        <button type="button" class="ob-skip" id="obSkipBtn" onclick="closeOnboarding(false)">Atla</button>
-      </div>
-      <div class="ob-visual" id="obIcon" aria-hidden="true">🔒</div>
-      <h3 class="ob-title" id="obTitle"></h3>
-      <p class="ob-desc" id="obDesc"></p>
-      <div class="ob-highlights" id="obHighlights"></div>
-      <div class="ob-dots" id="obDots" aria-hidden="true"></div>
-      <div id="obActionsArea"></div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
-  <!-- Native Köprü (GitHub Actions tarafından esbuild ile üretilir; tarayıcıda yoksa sessizce web modunda çalışır) -->
-  <script src="native-bridge.js" onerror="console.log('Web önizleme modunda çalışıyor.')"></script>
+  <script src="native-bridge.js" onerror="console.log('Web önizleme modu')"></script>
   <script>
-    const STORE_KEY = 'borc_planlayici_v2';
-    const ONBOARDING_KEY = 'borc_planlayici_onboarding_v1';
+    const STORE_KEY = 'borc_planlayici_v3';
     const MONTHS_TR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-    const CHART_COLORS = ['#0D9488','#F59E0B','#E11D48','#3B82F6','#8B5CF6','#10B981'];
+    const CHART_COLORS = ['#0D9488','#F59E0B','#E11D48','#4F46E5','#8B5CF6','#10B981'];
 
     const DEFAULT_STATE = {
       debts: [],
+      expenses: [],
+      monthlyIncome: 0,
       payments: {},
       strategy: 'avalanche',
       extraPayment: 0,
@@ -998,182 +651,24 @@
       activeMonth: currentMonthKey(),
     };
 
-    function escHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // ---------------------------------------------------------------------
-    // First-launch Onboarding Guide
-    // ---------------------------------------------------------------------
-    const ONBOARDING_STEPS = [
-      {
-        icon: "🔒",
-        title: "Borç Planlayıcı'ya Hoş Geldiniz",
-        desc: "Tüm borçlarınızı tek ekranda düzenleyin ve size en uygun ödeme planını çıkarın. Üyelik veya banka girişi gerekmez.",
-        highlights: [
-          "Girdiğiniz finansal veriler yalnızca bu telefonda saklanır.",
-          "İnternet bağlantısı olmadan da kesintisiz çalışır.",
-          "İsterseniz sağ üstteki Atla butonuyla hemen geçebilirsiniz.",
-        ],
-      },
-      {
-        icon: "💳",
-        title: "Borçlarınızı Ekleyin",
-        desc: "Uygulama sıfır borçla başlar. Borçlar sekmesinden kendi kredi kartı, kredi veya elden borçlarınızı saniyeler içinde ekleyin.",
-        highlights: [
-          "Kalan bakiye, aylık faiz oranı ve asgari ödemeyi girin.",
-          "Her borç için ayın 1–28'i arasında son ödeme günü belirleyin.",
-          "Eklediğiniz kayıtları istediğiniz zaman düzenleyin veya silin.",
-        ],
-      },
-      {
-        icon: "📈",
-        title: "Kartopu mu, Çığ mı?",
-        desc: "Plan sekmesinde ödeme stratejinizi seçerek toplam faizi ve borcunuzun biteceği ayı anında karşılaştırın.",
-        highlights: [
-          "Kartopu: Önce en küçük bakiyeli borcu bitirerek motivasyon kazanın.",
-          "Çığ: Önce en yüksek faizli borca odaklanarak toplam faizi azaltın.",
-          "Aylık ekstra ödeme kaydırıcısını oynatarak farkı canlı görün.",
-        ],
-      },
-      {
-        icon: "✅",
-        title: "Takip Edin ve Yedekleyin",
-        desc: "Her ay yaptığınız ödemeleri işaretleyin, kalan bakiyeniz otomatik güncellensin ve hatırlatıcılarla vade kaçırmayın.",
-        highlights: [
-          "Ödedim sekmesinden aylık ödemelerinizi tek dokunuşla işaretleyin.",
-          "Özet sekmesinden ilerleme çubuğunu ve borç grafiklerini izleyin.",
-          "Ayarlar'dan bildirim süresini, temayı ve JSON yedeğinizi yönetin.",
-        ],
-      },
-    ];
-
-    let obStep = 0;
-
-    function hasSeenOnboarding() {
-      try {
-        return localStorage.getItem(ONBOARDING_KEY) === '1';
-      } catch {
-        return false;
-      }
-    }
-
-    function markOnboardingDone() {
-      try {
-        localStorage.setItem(ONBOARDING_KEY, '1');
-      } catch {
-        // Depolama erişilemiyorsa sessizce devam et
-      }
-    }
-
-    function renderOnboardingStep() {
-      const total = ONBOARDING_STEPS.length;
-      const item = ONBOARDING_STEPS[obStep];
-      document.getElementById('obStepBadge').textContent = `Adım ${obStep + 1} / ${total}`;
-      document.getElementById('obIcon').textContent = item.icon;
-      document.getElementById('obTitle').textContent = item.title;
-      document.getElementById('obDesc').textContent = item.desc;
-
-      document.getElementById('obHighlights').innerHTML = item.highlights
-        .map((txt) => `<div class="ob-highlight-item"><span class="ob-highlight-dot">•</span><span>${escHtml(txt)}</span></div>`)
-        .join('');
-
-      document.getElementById('obDots').innerHTML = ONBOARDING_STEPS
-        .map((_, idx) => `<span class="ob-dot${idx === obStep ? ' active' : ''}"></span>`)
-        .join('');
-
-      const actionsEl = document.getElementById('obActionsArea');
-      if (obStep < total - 1) {
-        const backBtn = obStep > 0
-          ? '<button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>'
-          : '';
-        actionsEl.innerHTML = `<div class="ob-actions">${backBtn}<button type="button" class="btn btn-primary" style="flex:1;" onclick="nextOnboardingStep()">İleri</button></div>`;
-      } else if (state.debts.length === 0) {
-        actionsEl.innerHTML = `
-          <div class="ob-actions-stack">
-            <button type="button" class="btn btn-primary btn-block" onclick="closeOnboarding(true)">+ İlk Borcumu Ekle</button>
-            <div class="ob-actions">
-              <button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>
-              <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeOnboarding(false)">Başla</button>
-            </div>
-          </div>`;
-      } else {
-        actionsEl.innerHTML = `
-          <div class="ob-actions">
-            <button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>
-            <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeOnboarding(false)">Tamam</button>
-          </div>`;
-      }
-    }
-
-    function openOnboarding(force = false) {
-      if (!force && hasSeenOnboarding()) return;
-      obStep = 0;
-      renderOnboardingStep();
-      document.getElementById('onboardingModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function nextOnboardingStep() {
-      if (obStep < ONBOARDING_STEPS.length - 1) {
-        obStep += 1;
-        renderOnboardingStep();
-      }
-    }
-
-    function prevOnboardingStep() {
-      if (obStep > 0) {
-        obStep -= 1;
-        renderOnboardingStep();
-      }
-    }
-
-    function closeOnboarding(goToAddDebt = false) {
-      markOnboardingDone();
-      document.getElementById('onboardingModal').classList.remove('open');
-      document.body.style.overflow = '';
-      if (goToAddDebt) {
-        switchTab('debts');
-        openDebtModal();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('onboardingModal').classList.contains('open')) {
-        closeOnboarding(false);
-      }
-    });
+    let currentRateType = 'monthly';
+    let state = loadState();
+    let bridgeStatus = { isNative: false, isPro: false, proPriceText: null, bannerTemporarilyFree: false, bannerFreeMinutes: 0 };
 
     function currentMonthKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem('borc_planlayici_v2');
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
-
-    let state = loadState();
-    let bridgeStatus = {
-      isNative: false,
-      isPro: false,
-      proPriceText: null,
-      bannerTemporarilyFree: false,
-      bannerFreeMinutes: 0,
-      privacyOptionsRequired: false,
-    };
 
     function saveState() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -1182,14 +677,23 @@
       }
     }
 
+    function parseMoney(v) {
+      const s = String(v ?? '').replace(',', '.');
+      const n = parseFloat(s);
+      return Number.isNaN(n) ? 0 : Math.max(0, n);
+    }
+
     function fmtTL(val) {
-      return Math.round(Number(val) || 0).toLocaleString('tr-TR') + ' ₺';
+      return (Number(val) || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
+
+    function escHtml(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
     function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
+      el.textContent = msg; el.classList.add('show');
       clearTimeout(toast._t);
       toast._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
@@ -1197,157 +701,101 @@
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
       document.getElementById(`tab-${tabId}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === tabId);
-      });
-      if (tabId === 'overview' || tabId === 'plan') renderAll();
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+      renderAll();
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function applyTheme() { document.documentElement.classList.toggle('dark', Boolean(state.darkMode)); }
+    function toggleTheme() { state.darkMode = !state.darkMode; applyTheme(); saveState(); }
+    function saveNotifySettings() { state.notifyDaysBefore = Number(document.getElementById('notifyDaysSelect').value) || 3; saveState(); toast('Kaydedildi'); }
 
-    function applyTheme() {
-      document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
-    }
-
-    function toggleTheme() {
-      state.darkMode = !state.darkMode;
-      applyTheme();
+    // Bütçe & Gelir
+    function saveIncome() {
+      state.monthlyIncome = parseMoney(document.getElementById('monthlyIncomeInput').value);
       saveState();
-      toast(state.darkMode ? 'Karanlık tema açıldı' : 'Açık tema açıldı');
+      renderAll();
+      toast('Aylık gelir güncellendi');
     }
 
-    function saveNotifySettings() {
-      state.notifyDaysBefore = Number(document.getElementById('notifyDaysSelect').value) || 3;
+    function openExpenseModal() {
+      document.getElementById('expName').value = '';
+      document.getElementById('expAmount').value = '';
+      openModal('expenseModal');
+    }
+
+    function saveExpense() {
+      const name = document.getElementById('expName').value.trim();
+      const amount = parseMoney(document.getElementById('expAmount').value);
+      if (!name || amount <= 0) { toast('Geçerli bir gider adı ve tutar girin.'); return; }
+      state.expenses.push({ id: `e_${Date.now()}`, name, amount });
       saveState();
-      toast(`Hatırlatıcı vadeden ${state.notifyDaysBefore} gün önceye ayarlandı`);
+      closeModal('expenseModal');
+      renderAll();
+      toast('Gider eklendi');
     }
 
-    function shiftMonth(delta) {
-      const [y, m] = state.activeMonth.split('-').map(Number);
-      const d = new Date(y, m - 1 + delta, 1);
-      state.activeMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      saveState();
-      renderPayments();
-      renderOverview();
-    }
-
-    function formatMonthKey(key) {
-      const [y, m] = key.split('-').map(Number);
-      return `${MONTHS_TR[m - 1]} ${y}`;
-    }
-
-    // ---------------------------------------------------------------------
-    // Payoff Simulation (Snowball vs Avalanche)
-    // ---------------------------------------------------------------------
-    function runSimulation(debtsInput, strategy, extraMonthly) {
-      let debts = debtsInput
-        .filter((d) => Number(d.balance) > 0)
-        .map((d) => ({
-          id: d.id,
-          name: d.name,
-          balance: Number(d.balance),
-          rate: Number(d.monthlyRate) / 100,
-          minPayment: Math.max(Number(d.minPayment) || 0, 100),
-        }));
-
-      if (debts.length === 0) {
-        return { months: 0, totalInterest: 0, schedule: [], curve: [0] };
-      }
-
-      const sortDebts = () => {
-        if (strategy === 'snowball') {
-          debts.sort((a, b) => a.balance - b.balance);
-        } else {
-          debts.sort((a, b) => b.rate - a.rate || a.balance - b.balance);
-        }
-      };
-
-      const startBudget = debts.reduce((s, d) => s + d.minPayment, 0) + Math.max(0, Number(extraMonthly) || 0);
-      const startTotal = debts.reduce((s, d) => s + d.balance, 0);
-      const curve = [startTotal];
-      const schedule = [];
-      let totalInterest = 0;
-      let month = 0;
-
-      while (month < 240 && debts.some((d) => d.balance > 0.5)) {
-        month += 1;
-        let monthInterest = 0;
-        let monthPaid = 0;
-        let monthPrincipal = 0;
-
-        // 1) Aylık faiz ekle
-        debts.forEach((d) => {
-          if (d.balance <= 0.5) return;
-          const interest = d.balance * d.rate;
-          d.balance += interest;
-          monthInterest += interest;
-        });
-
-        // 2) Önce asgari ödemeler
-        let remainingBudget = startBudget;
-        debts.forEach((d) => {
-          if (d.balance <= 0.5) return;
-          const pay = Math.min(d.balance, d.minPayment, remainingBudget);
-          d.balance -= pay;
-          remainingBudget -= pay;
-          monthPaid += pay;
-        });
-
-        // 3) Kalan bütçeyi seçili stratejiye göre hedef borca aktar
-        sortDebts();
-        for (const d of debts) {
-          if (remainingBudget <= 0.5) break;
-          if (d.balance <= 0.5) continue;
-          const pay = Math.min(d.balance, remainingBudget);
-          d.balance -= pay;
-          remainingBudget -= pay;
-          monthPaid += pay;
-        }
-
-        const totalLeft = debts.reduce((s, d) => s + Math.max(0, d.balance), 0);
-        monthPrincipal = Math.max(0, monthPaid - monthInterest);
-        totalInterest += monthInterest;
-        curve.push(totalLeft);
-        schedule.push({
-          month,
-          payment: monthPaid,
-          principal: monthPrincipal,
-          interest: monthInterest,
-          remaining: totalLeft,
-        });
-      }
-
-      return { months: month, totalInterest, schedule, curve };
-    }
-
-    function setStrategy(s) {
-      state.strategy = s;
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
       saveState();
       renderAll();
     }
 
-    function onExtraChange(val) {
-      state.extraPayment = Number(val) || 0;
-      saveState();
-      renderPlan();
-      renderOverview();
+    function getBudgetStats() {
+      const totalExpenses = (state.expenses || []).reduce((s, e) => s + Number(e.amount), 0);
+      const totalMinDebts = state.debts.reduce((s, d) => s + (d.balance > 0 ? Number(d.minPayment) : 0), 0);
+      const remaining = Number(state.monthlyIncome || 0) - totalExpenses - totalMinDebts;
+      return { income: Number(state.monthlyIncome || 0), totalExpenses, totalMinDebts, remaining };
     }
 
-    // ---------------------------------------------------------------------
-    // CRUD Debts
-    // ---------------------------------------------------------------------
+    // Borç Formu (Kredi Kartı & Faiz Tipi)
+    function setRateType(type) {
+      currentRateType = type;
+      document.getElementById('rateTypeMonthly').classList.toggle('active', type === 'monthly');
+      document.getElementById('rateTypeYearly').classList.toggle('active', type === 'yearly');
+    }
+
+    function onCategoryChange() {
+      const isCC = document.getElementById('debtCategory').value === 'Kredi Kartı';
+      document.getElementById('creditCardOptions').style.display = isCC ? 'block' : 'none';
+      const fullPay = isCC && document.getElementById('ccFullPay').checked;
+      document.getElementById('interestRow').style.display = fullPay ? 'none' : 'block';
+    }
+
+    function updateCcMinEstimate() {
+      const isCC = document.getElementById('debtCategory').value === 'Kredi Kartı';
+      const preview = document.getElementById('ccMinPreview');
+      if (!isCC) { preview.textContent = ''; return; }
+      const bal = parseMoney(document.getElementById('debtBalance').value);
+      const rate = Number(document.getElementById('ccMinRate').value) || 20;
+      const fullPay = document.getElementById('ccFullPay').checked;
+      const est = fullPay ? bal : bal * (rate / 100);
+      preview.textContent = bal > 0
+        ? (fullPay ? `Ekstre tamamı (tahmini): ${fmtTL(est)}` : `Hesap kesim öncesi tahmini asgari (%${rate}): ${fmtTL(est)}`)
+        : '';
+      if (bal > 0 && !document.getElementById('debtMin').value) {
+        document.getElementById('debtMin').placeholder = est.toFixed(2);
+      }
+    }
+
     function openDebtModal(id = null) {
       const existing = id ? state.debts.find((d) => d.id === id) : null;
       document.getElementById('debtModalTitle').textContent = existing ? 'Borcu Düzenle' : 'Yeni Borç Ekle';
       document.getElementById('debtId').value = existing ? existing.id : '';
       document.getElementById('debtName').value = existing ? existing.name : '';
       document.getElementById('debtCategory').value = existing ? existing.category : 'Kredi Kartı';
+      document.getElementById('ccFullPay').checked = existing ? Boolean(existing.ccFullPay) : false;
+      document.getElementById('ccCutoffDay').value = existing && existing.cutoffDay ? existing.cutoffDay : 15;
+      document.getElementById('ccMinRate').value = existing && existing.ccMinRate ? existing.ccMinRate : 20;
       document.getElementById('debtBalance').value = existing ? existing.balance : '';
       document.getElementById('debtInitial').value = existing ? existing.initialBalance : '';
+      setRateType('monthly');
       document.getElementById('debtRate').value = existing ? existing.monthlyRate : '';
       document.getElementById('debtMin').value = existing ? existing.minPayment : '';
-      document.getElementById('debtDueDay').value = existing ? existing.dueDay : 15;
+      document.getElementById('debtDueDay').value = existing ? existing.dueDay : 25;
+      onCategoryChange();
+      updateCcMinEstimate();
       openModal('debtModal');
     }
 
@@ -1355,20 +803,25 @@
       const id = document.getElementById('debtId').value || `d_${Date.now()}`;
       const name = document.getElementById('debtName').value.trim();
       const category = document.getElementById('debtCategory').value;
-      const balance = parseFloat(document.getElementById('debtBalance').value);
-      const initialRaw = parseFloat(document.getElementById('debtInitial').value);
-      const monthlyRate = parseFloat(document.getElementById('debtRate').value) || 0;
-      const minPayment = parseFloat(document.getElementById('debtMin').value) || 0;
-      const dueDay = Math.min(28, Math.max(1, parseInt(document.getElementById('debtDueDay').value, 10) || 15));
-
-      if (!name || Number.isNaN(balance) || balance < 0) {
-        toast('Lütfen geçerli bir borç adı ve kalan bakiye girin.');
-        return;
+      const isCC = category === 'Kredi Kartı';
+      const ccFullPay = isCC && document.getElementById('ccFullPay').checked;
+      const cutoffDay = isCC ? Math.min(31, Math.max(1, parseInt(document.getElementById('ccCutoffDay').value, 10) || 15)) : null;
+      const ccMinRate = isCC ? Number(document.getElementById('ccMinRate').value) || 20 : 20;
+      const balance = parseMoney(document.getElementById('debtBalance').value);
+      const initialRaw = parseMoney(document.getElementById('debtInitial').value);
+      const rawRate = parseMoney(document.getElementById('debtRate').value);
+      const monthlyRate = ccFullPay ? 0 : (currentRateType === 'yearly' ? +(rawRate / 12).toFixed(4) : rawRate);
+      let minPayment = parseMoney(document.getElementById('debtMin').value);
+      if (minPayment <= 0 && isCC && balance > 0) {
+        minPayment = ccFullPay ? balance : +(balance * (ccMinRate / 100)).toFixed(2);
       }
-      const initialBalance = Number.isNaN(initialRaw) || initialRaw < balance ? balance : initialRaw;
+      const dueDay = Math.min(31, Math.max(1, parseInt(document.getElementById('debtDueDay').value, 10) || 25));
+
+      if (!name || balance < 0) { toast('Geçerli bir borç adı ve tutar girin.'); return; }
+      const initialBalance = initialRaw < balance ? balance : initialRaw;
+      const record = { id, name, category, balance, initialBalance, monthlyRate, minPayment, dueDay, cutoffDay, ccFullPay, ccMinRate };
 
       const idx = state.debts.findIndex((d) => d.id === id);
-      const record = { id, name, category, balance, initialBalance, monthlyRate, minPayment, dueDay };
       if (idx >= 0) state.debts[idx] = record;
       else state.debts.push(record);
 
@@ -1378,513 +831,288 @@
       toast(idx >= 0 ? 'Borç güncellendi' : 'Yeni borç eklendi');
     }
 
+    function openQuickUpdate(id) {
+      const d = state.debts.find((x) => x.id === id);
+      if (!d) return;
+      document.getElementById('quDebtId').value = id;
+      document.getElementById('quTitle').textContent = `${d.name} - Harcama Ekle`;
+      document.getElementById('quAddAmount').value = '';
+      openModal('quickUpdateModal');
+    }
+
+    function applyQuickExpense() {
+      const id = document.getElementById('quDebtId').value;
+      const add = parseMoney(document.getElementById('quAddAmount').value);
+      const d = state.debts.find((x) => x.id === id);
+      if (!d || add <= 0) { toast('Geçerli bir tutar girin.'); return; }
+      d.balance = +(Number(d.balance) + add).toFixed(2);
+      if (d.category === 'Kredi Kartı') {
+        d.minPayment = d.ccFullPay ? d.balance : +(d.balance * ((d.ccMinRate || 20) / 100)).toFixed(2);
+      }
+      saveState();
+      closeModal('quickUpdateModal');
+      renderAll();
+      toast(`+${fmtTL(add)} eklendi, asgari güncellendi`);
+    }
+
     function deleteDebt(id) {
       if (!confirm('Bu borç kaydı silinsin mi?')) return;
       state.debts = state.debts.filter((d) => d.id !== id);
       saveState();
       renderAll();
-      toast('Borç silindi');
     }
 
-    // ---------------------------------------------------------------------
-    // Monthly Payments Tracker
-    // ---------------------------------------------------------------------
     function togglePaid(debtId) {
-      const debt = state.debts.find((d) => d.id === debtId);
-      if (!debt) return;
+      const d = state.debts.find((x) => x.id === debtId);
+      if (!d) return;
       if (!state.payments[state.activeMonth]) state.payments[state.activeMonth] = {};
-      const monthMap = state.payments[state.activeMonth];
-
-      if (monthMap[debtId]) {
-        // Geri al
-        debt.balance = Number(debt.balance) + Number(monthMap[debtId]);
-        delete monthMap[debtId];
-        saveState();
-        renderAll();
-        toast(`${debt.name} ödemesi geri alındı`);
+      const mMap = state.payments[state.activeMonth];
+      if (mMap[debtId]) {
+        d.balance = +(Number(d.balance) + Number(mMap[debtId])).toFixed(2);
+        delete mMap[debtId];
+        toast(`${d.name} ödemesi geri alındı`);
       } else {
-        // Ödeme işaretle
-        const payAmt = Math.min(Number(debt.balance), Number(debt.minPayment) || Number(debt.balance));
-        monthMap[debtId] = payAmt;
-        debt.balance = Math.max(0, Number(debt.balance) - payAmt);
-        saveState();
-        renderAll();
-        toast(`${debt.name} bu ay ödendi olarak işaretlendi!`);
-        // Ücretsiz sürümde sadece doğal ödeme işlemi sonrasında (sıklık sınırlı) geçiş reklamı
-        if (window.NativeBridge && !bridgeStatus.isPro) {
-          window.NativeBridge.maybeShowInterstitial().catch(() => {});
-        }
+        const payAmt = Math.min(Number(d.balance), Number(d.minPayment) || Number(d.balance));
+        mMap[debtId] = payAmt;
+        d.balance = Math.max(0, +(Number(d.balance) - payAmt).toFixed(2));
+        toast(`${d.name} ödendi olarak işaretlendi!`);
       }
-    }
-
-    // ---------------------------------------------------------------------
-    // Monetization / Pro / Ads UI Handlers
-    // ---------------------------------------------------------------------
-    function openProModal() {
-      const priceEl = document.getElementById('proPriceHint');
-      const btnsEl = document.getElementById('proModalButtons');
-      if (bridgeStatus.isPro) {
-        priceEl.textContent = '✓ Pro (Reklamsız) Sürüm Aktif!';
-        btnsEl.innerHTML = `<button class="btn btn-primary btn-block" onclick="closeModal('proModal')">Harika, Kapat</button>` +
-          (!bridgeStatus.isNative ? `<button class="btn btn-danger btn-block" onclick="window.NativeBridge.resetWebMockPro(); closeModal('proModal'); toast('Web test: Ücretsiz reklamlı moda dönüldü');">Önizleme: Ücretsiz Moda Dön</button>` : '');
-      } else {
-        priceEl.textContent = bridgeStatus.proPriceText
-          ? `Tek Seferlik: ${bridgeStatus.proPriceText}`
-          : 'Tek Seferlik Satın Alma (Abonelik Yok)';
-        btnsEl.innerHTML = `
-          <button class="btn btn-primary btn-block" onclick="handlePurchasePro()">Reklamları Kaldır (Satın Al)</button>
-          <button class="btn btn-secondary btn-block" onclick="handleRestorePurchases()">Satın Almayı Geri Yükle</button>
-          <button class="btn btn-secondary btn-block" onclick="closeModal('proModal')">Kapat</button>
-        `;
-      }
-      openModal('proModal');
-    }
-
-    async function handlePurchasePro() {
-      if (!window.NativeBridge) {
-        toast('Bu işlem Android uygulamasında Google Play üzerinden çalışır.');
-        return;
-      }
-      const res = await window.NativeBridge.purchasePro();
-      toast(res.message || (res.ok ? 'İşlem başlatıldı' : 'Hata oluştu'));
-      if (res.ok) closeModal('proModal');
-    }
-
-    async function handleRestorePurchases() {
-      if (!window.NativeBridge) {
-        toast('Bu işlem Android uygulamasında çalışır.');
-        return;
-      }
-      const res = await window.NativeBridge.restorePurchases();
-      toast(res.message || 'Geri yükleme tamamlandı');
-    }
-
-    async function watchAdForBannerFree() {
-      if (!window.NativeBridge) {
-        toast('Önizleme: Ödüllü reklam yalnızca Android uygulamasında gösterilir.');
-        return;
-      }
-      toast('Ödüllü video hazırlanıyor...');
-      const res = await window.NativeBridge.showRewardedAd({
-        reason: '24 saat bannersız',
-        onReward: () => {
-          window.NativeBridge.grantTemporaryBannerFree(24);
-        },
-      });
-      if (res.rewarded) {
-        toast('Teşekkürler! 24 saat boyunca alt banner gizlendi.');
-      } else {
-        toast(res.message || 'Reklam tamamlanmadı.');
-      }
-    }
-
-    async function handleCsvExport() {
-      if (state.debts.filter((d) => Number(d.balance) > 0).length === 0) {
-        toast('Dışa aktarmak için önce en az bir aktif borç ekleyin.');
-        return;
-      }
-      const doExport = () => {
-        const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
-        let csv = '\uFEFFAy;Toplam Ödeme (TL);Anapara (TL);Faiz (TL);Kalan Bakiye (TL)\n';
-        sim.schedule.forEach((r) => {
-          csv += `${r.month};${r.payment.toFixed(2).replace('.', ',')};${r.principal.toFixed(2).replace('.', ',')};${r.interest.toFixed(2).replace('.', ',')};${r.remaining.toFixed(2).replace('.', ',')}\n`;
-        });
-        downloadFile(csv, 'borc-odeme-plani.csv', 'text/csv;charset=utf-8;');
-        toast('Excel/CSV dosyası indirildi!');
-      };
-
-      if (bridgeStatus.isPro || !window.NativeBridge) {
-        doExport();
-        return;
-      }
-
-      if (!confirm('Ücretsiz sürümde Excel/CSV dışa aktarma için kısa bir ödüllü reklam izlemek ister misiniz? (Pro sürümde reklamsızdır.)')) {
-        return;
-      }
-
-      toast('Reklam hazırlanıyor...');
-      const res = await window.NativeBridge.showRewardedAd({
-        reason: 'CSV dışa aktarma',
-        onReward: () => {
-          doExport();
-        },
-      });
-      if (!res.rewarded && res.message) {
-        toast(res.message);
-      }
-    }
-
-    async function handleTestNotification() {
-      if (!window.NativeBridge) {
-        toast('Önizleme: Bildirim testi hazır değil.');
-        return;
-      }
-      const res = await window.NativeBridge.sendTestNotification();
-      toast(res.message || (res.ok ? 'Test bildirimi gönderildi!' : 'Bildirim açılamadı'));
-    }
-
-    async function handlePrivacyOptions() {
-      if (!window.NativeBridge) {
-        toast('Bu ayar Android uygulamasında aktiftir.');
-        return;
-      }
-      const res = await window.NativeBridge.openPrivacyOptions();
-      if (!res.ok) toast(res.message || 'Rıza formu şu an gerekli değil.');
-    }
-
-    function openPrivacyModal() { openModal('privacyModal'); }
-
-    // ---------------------------------------------------------------------
-    // Export Helpers (.ics / JSON)
-    // ---------------------------------------------------------------------
-    function downloadFile(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function exportIcs() {
-      if (state.debts.filter((d) => Number(d.balance) > 0).length === 0) {
-        toast('Takvime eklenecek aktif borç bulunmuyor.');
-        return;
-      }
-      const now = new Date();
-      let lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BorcPlanlayici//TR'];
-      state.debts.forEach((d) => {
-        if (d.balance <= 0) return;
-        const dt = new Date(now.getFullYear(), now.getMonth(), Math.min(28, d.dueDay));
-        const ds = `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;
-        lines.push('BEGIN:VEVENT');
-        lines.push(`UID:${d.id}@borcplanlayici.local`);
-        lines.push(`DTSTART;VALUE=DATE:${ds}`);
-        lines.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${Math.min(28, d.dueDay)}`);
-        lines.push(`SUMMARY:Borç Ödemesi - ${d.name}`);
-        lines.push(`DESCRIPTION:Asgari tutar: ${fmtTL(d.minPayment)}`);
-        lines.push('END:VEVENT');
-      });
-      lines.push('END:VCALENDAR');
-      downloadFile(lines.join('\r\n'), 'borc-hatirlaticilari.ics', 'text/calendar;charset=utf-8');
-      toast('Takvim (.ics) dosyası indirildi');
-    }
-
-    function exportJsonBackup() {
-      downloadFile(JSON.stringify(state, null, 2), `borc-yedek-${currentMonthKey()}.json`, 'application/json');
-      toast('JSON yedeği indirildi');
-    }
-
-    function importJsonBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed.debts)) throw new Error('Geçersiz yedek');
-          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
-          saveState();
-          applyTheme();
-          renderAll();
-          toast('Yedek başarıyla geri yüklendi!');
-        } catch {
-          toast('Seçilen JSON dosyası geçersiz.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetAllData() {
-      if (!confirm('Telefondaki tüm borç ve ödeme verileri kalıcı olarak silinsin mi?')) return;
-      localStorage.removeItem(STORE_KEY);
-      state = structuredClone(DEFAULT_STATE);
       saveState();
       renderAll();
-      toast('Tüm veriler sıfırlandı.');
     }
 
-    // ---------------------------------------------------------------------
-    // Rendering
-    // ---------------------------------------------------------------------
-    function renderMonetizationUI() {
-      const headerBtn = document.getElementById('headerProBtn');
-      const freeStrip = document.getElementById('freeAdStrip');
-      const stripText = document.getElementById('adStripText');
-      const csvBadge = document.getElementById('csvExportBadge');
-      const settingsTitle = document.getElementById('settingsProTitle');
-      const settingsDesc = document.getElementById('settingsProDesc');
-      const buyBtn = document.getElementById('settingsBuyProBtn');
+    // Simülasyon
+    function runSimulation(debtsInput, strategy, extraMonthly) {
+      let debts = debtsInput.filter((d) => Number(d.balance) > 0).map((d) => ({
+        id: d.id, name: d.name, balance: Number(d.balance),
+        rate: Number(d.monthlyRate) / 100, minPayment: Math.max(Number(d.minPayment) || 0, 1),
+      }));
+      if (debts.length === 0) return { months: 0, totalInterest: 0, schedule: [], curve: [0] };
 
-      if (bridgeStatus.isPro) {
-        headerBtn.textContent = '✓ PRO (Reklamsız)';
-        headerBtn.classList.add('active');
-        freeStrip.style.display = 'none';
-        csvBadge.textContent = 'Pro · Reklamsız';
-        csvBadge.className = 'pill pill-teal';
-        settingsTitle.textContent = '✓ Reklamsız Pro Sürüm Aktif';
-        settingsDesc.textContent = 'Teşekkürler! Tüm reklamlar kalıcı olarak kapatıldı ve AdMob SDK başlatılmıyor.';
-        buyBtn.style.display = 'none';
-      } else {
-        headerBtn.textContent = '★ Reklamları Kaldır';
-        headerBtn.classList.remove('active');
-        freeStrip.style.display = 'flex';
-        if (bridgeStatus.bannerTemporarilyFree) {
-          const hrs = Math.ceil(bridgeStatus.bannerFreeMinutes / 60);
-          stripText.textContent = `🎉 Bannersız süre aktif (~${hrs} saat kaldı)`;
-        } else {
-          stripText.textContent = bridgeStatus.isNative
-            ? 'Ücretsiz sürüm (reklam destekli)'
-            : 'Web önizleme · Ücretsiz sürüm';
+      const sortDebts = () => {
+        if (strategy === 'snowball') debts.sort((a, b) => a.balance - b.balance);
+        else debts.sort((a, b) => b.rate - a.rate || a.balance - b.balance);
+      };
+
+      const startBudget = debts.reduce((s, d) => s + d.minPayment, 0) + Math.max(0, Number(extraMonthly) || 0);
+      const curve = [debts.reduce((s, d) => s + d.balance, 0)];
+      const schedule = [];
+      let totalInterest = 0, month = 0;
+
+      while (month < 240 && debts.some((d) => d.balance > 0.5)) {
+        month++;
+        let mInt = 0, mPaid = 0;
+        debts.forEach((d) => {
+          if (d.balance <= 0.5) return;
+          const intVal = d.balance * d.rate;
+          d.balance += intVal; mInt += intVal;
+        });
+        let rem = startBudget;
+        debts.forEach((d) => {
+          if (d.balance <= 0.5) return;
+          const pay = Math.min(d.balance, d.minPayment, rem);
+          d.balance -= pay; rem -= pay; mPaid += pay;
+        });
+        sortDebts();
+        for (const d of debts) {
+          if (rem <= 0.5) break;
+          if (d.balance <= 0.5) continue;
+          const pay = Math.min(d.balance, rem);
+          d.balance -= pay; rem -= pay; mPaid += pay;
         }
-        csvBadge.textContent = 'Reklam İzle veya Pro';
-        csvBadge.className = 'pill pill-amber';
-        settingsTitle.textContent = 'Reklamsız Pro Sürüm';
-        settingsDesc.textContent = 'Tek seferlik ödemeyle banner, geçiş ve ödüllü reklamların tamamını ömür boyu kaldır.';
-        buyBtn.style.display = 'inline-flex';
+        const left = debts.reduce((s, d) => s + Math.max(0, d.balance), 0);
+        totalInterest += mInt;
+        curve.push(left);
+        schedule.push({ month, payment: mPaid, principal: Math.max(0, mPaid - mInt), interest: mInt, remaining: left });
       }
+      return { months: month, totalInterest, schedule, curve };
     }
 
-    function renderOverview() {
+    function setStrategy(s) { state.strategy = s; saveState(); renderAll(); }
+    function onExtraChange(val) { state.extraPayment = Number(val) || 0; saveState(); renderPlan(); renderOverview(); }
+
+    // Render
+    function renderAll() {
+      const budget = getBudgetStats();
+      const extraFromBudget = budget.income > 0 && budget.remaining > 0 ? budget.remaining : 0;
+      const effectiveExtra = state.extraPayment > 0 ? state.extraPayment : extraFromBudget;
+      const sim = runSimulation(state.debts, state.strategy, effectiveExtra);
+
+      // Overview
       const totalBal = state.debts.reduce((s, d) => s + Number(d.balance), 0);
       const totalInit = state.debts.reduce((s, d) => s + Math.max(Number(d.initialBalance || d.balance), Number(d.balance)), 0);
-      const totalPaidEver = Math.max(0, totalInit - totalBal);
-      const pct = totalInit > 0 ? Math.min(100, Math.round((totalPaidEver / totalInit) * 100)) : 0;
-      const minMonthly = state.debts.reduce((s, d) => s + (d.balance > 0 ? Number(d.minPayment) : 0), 0);
-      const monthMap = state.payments[state.activeMonth] || {};
-      const paidMonth = Object.values(monthMap).reduce((s, v) => s + Number(v), 0);
-      const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
-
-      const hasDebts = state.debts.length > 0;
-      const emptyCard = document.getElementById('emptyOverviewCard');
-      if (emptyCard) emptyCard.style.display = hasDebts ? 'none' : 'block';
+      const paidEver = Math.max(0, totalInit - totalBal);
+      const pct = totalInit > 0 ? Math.min(100, Math.round((paidEver / totalInit) * 100)) : 0;
 
       document.getElementById('kpiTotalDebt').textContent = fmtTL(totalBal);
-      document.getElementById('kpiDebtCount').textContent = `${state.debts.filter(d => d.balance > 0).length} aktif borç`;
-      document.getElementById('kpiPaidMonth').textContent = fmtTL(paidMonth);
-      document.getElementById('kpiMonthTarget').textContent = `Hedef: ${fmtTL(minMonthly + paidMonth)}`;
-      document.getElementById('kpiMinMonthly').textContent = fmtTL(minMonthly);
-      if (!hasDebts) {
-        document.getElementById('kpiPayoffMonths').textContent = '-';
-        document.getElementById('kpiPayoffDate').textContent = 'Borç ekleyince hesaplanır';
-      } else if (sim.months > 0) {
-        document.getElementById('kpiPayoffMonths').textContent = `${sim.months} ay`;
-        const end = new Date();
-        end.setMonth(end.getMonth() + sim.months);
-        document.getElementById('kpiPayoffDate').textContent = `${MONTHS_TR[end.getMonth()]} ${end.getFullYear()}`;
-      } else {
-        document.getElementById('kpiPayoffMonths').textContent = 'Tamam!';
-        document.getElementById('kpiPayoffDate').textContent = 'Borç kalmadı';
-      }
-
-      document.getElementById('progressPercentPill').textContent = `%${pct}`;
+      document.getElementById('kpiMinMonthly').textContent = fmtTL(budget.totalMinDebts);
+      document.getElementById('kpiAvailableBudget').textContent = budget.income > 0 ? fmtTL(budget.remaining) : 'Gelir gir';
+      document.getElementById('kpiPayoffMonths').textContent = sim.months > 0 ? `${sim.months} ay` : '-';
+      document.getElementById('progressPercentPill').textContent = `%${pct} tamamlandı`;
       document.getElementById('overallProgressBar').style.width = `${pct}%`;
-      document.getElementById('progressPaidLabel').textContent = `Azalan: ${fmtTL(totalPaidEver)}`;
-      document.getElementById('progressInitialLabel').textContent = `Başlangıç: ${fmtTL(totalInit)}`;
+      document.getElementById('progressPaidLabel').textContent = `Azalan: ${fmtTL(paidEver)}`;
+      document.getElementById('emptyOverviewCard').style.display = state.debts.length === 0 ? 'block' : 'none';
       document.getElementById('chartStrategyPill').textContent = state.strategy === 'snowball' ? 'Kartopu' : 'Çığ';
 
       // Reminders
       const today = new Date().getDate();
-      const remArea = document.getElementById('upcomingRemindersList');
+      const mMap = state.payments[state.activeMonth] || {};
       const activeDebts = state.debts.filter((d) => d.balance > 0);
-      if (!hasDebts) {
-        remArea.innerHTML = '<div style="font-size:13px; color:var(--muted);">Borç eklediğinizde yaklaşan vade tarihleri burada görünür.</div>';
-      } else if (activeDebts.length === 0) {
-        remArea.innerHTML = '<div style="font-size:13px; color:var(--muted);">Tebrikler! Aktif borcunuz kalmadı.</div>';
-      } else {
-        remArea.innerHTML = activeDebts
-          .map((d) => ({ ...d, diff: d.dueDay - today, paid: Boolean(monthMap[d.id]) }))
-          .sort((a, b) => a.diff - b.diff)
-          .slice(0, 4)
-          .map((d) => {
-            let badge = `<span class="pill pill-teal">Ayın ${d.dueDay}'i</span>`;
-            if (d.paid) badge = `<span class="pill pill-teal">✓ Ödendi</span>`;
-            else if (d.diff < 0) badge = `<span class="pill pill-coral">Gecikmiş (${Math.abs(d.diff)}g)</span>`;
-            else if (d.diff <= state.notifyDaysBefore) badge = `<span class="pill pill-amber">${d.diff === 0 ? 'Bugün!' : d.diff + ' gün kaldı'}</span>`;
-            return `<div class="rem-row"><div><strong>${escHtml(d.name)}</strong><div style="font-size:11px; color:var(--muted);">Asgari: ${fmtTL(d.minPayment)}</div></div>${badge}</div>`;
-          })
-          .join('');
-      }
+      document.getElementById('upcomingRemindersList').innerHTML = activeDebts.length === 0
+        ? '<div style="font-size:13px; color:var(--muted);">Aktif borç bulunmuyor.</div>'
+        : activeDebts.sort((a,b) => a.dueDay - b.dueDay).slice(0,5).map((d) => {
+            const paid = Boolean(mMap[d.id]);
+            const diff = d.dueDay - today;
+            let badge = `<span class="pill pill-teal">Son gün: ${d.dueDay}</span>`;
+            if (paid) badge = `<span class="pill pill-teal">✓ Ödendi</span>`;
+            else if (diff < 0) badge = `<span class="pill pill-coral">Gecikmiş</span>`;
+            else if (diff <= state.notifyDaysBefore) badge = `<span class="pill pill-amber">${diff === 0 ? 'Bugün!' : diff + 'g kaldı'}</span>`;
+            const cutoffTxt = d.cutoffDay ? ` · Kesim: ${d.cutoffDay}'i` : '';
+            return `<div class="rem-row"><div><strong>${escHtml(d.name)}</strong><div style="font-size:11px; color:var(--muted);">Asgari: ${fmtTL(d.minPayment)}${cutoffTxt}</div></div>${badge}</div>`;
+          }).join('');
 
-      // Donut SVG
+      // Donut
       const donutEl = document.getElementById('donutChartArea');
-      if (!hasDebts) {
-        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Borç dağılım grafiği ilk borcunuzu eklediğinizde burada oluşur.</div>';
-      } else if (totalBal <= 0) {
-        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Aktif borç bakiyesi kalmadı.</div>';
+      if (totalBal <= 0) {
+        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Borç ekleyince dağılım grafiği burada oluşur.</div>';
       } else {
-        const radius = 52;
-        const circ = 2 * Math.PI * radius;
-        let offset = 0;
-        let slices = '';
-        let legend = '';
+        const r = 52, c = 2 * Math.PI * r;
+        let off = 0, slices = '', leg = '';
         activeDebts.forEach((d, i) => {
-          const frac = d.balance / totalBal;
-          const dash = frac * circ;
-          const col = CHART_COLORS[i % CHART_COLORS.length];
-          slices += `<circle cx="70" cy="70" r="${radius}" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 70 70)" />`;
-          offset += dash;
-          legend += `<div class="legend-item"><span><span class="legend-dot" style="background:${col};"></span>${escHtml(d.name)}</span><strong>%${Math.round(frac * 100)}</strong></div>`;
+          const frac = d.balance / totalBal, dash = frac * c, col = CHART_COLORS[i % CHART_COLORS.length];
+          slices += `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)" />`;
+          off += dash;
+          leg += `<div class="legend-item"><span><span class="legend-dot" style="background:${col};"></span>${escHtml(d.name)}</span><strong>%${Math.round(frac*100)}</strong></div>`;
         });
-        donutEl.innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140">${slices}<text x="70" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">Toplam</text><text x="70" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">${Math.round(totalBal/1000)}B ₺</text></svg><div class="legend-list">${legend}</div>`;
+        donutEl.innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140">${slices}<text x="70" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text)">${Math.round(totalBal).toLocaleString('tr-TR')} ₺</text></svg><div class="legend-list">${leg}</div>`;
       }
 
-      // Line SVG
+      // Line Chart
       const lineEl = document.getElementById('lineChartArea');
-      const pts = sim.curve;
-      if (pts.length < 2) {
-        lineEl.innerHTML = hasDebts
-          ? '<div style="font-size:13px; color:var(--muted);">Aktif borç bakiyesi bulunmuyor.</div>'
-          : '<div style="font-size:13px; color:var(--muted);">Borç azalma eğrisi ilk borcunuzu eklediğinizde burada görünür.</div>';
+      if (sim.curve.length < 2) {
+        lineEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Simülasyon eğrisi ilk borcunuzla oluşur.</div>';
       } else {
-        const W = 340, H = 135, P = 14;
-        const maxVal = Math.max(...pts, 1);
-        const coords = pts.map((v, i) => {
-          const x = P + (i / (pts.length - 1)) * (W - 2 * P);
-          const y = H - P - (v / maxVal) * (H - 2 * P);
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const areaCoords = `${P},${H - P} ${coords} ${W - P},${H - P}`;
-        lineEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
-          <polygon points="${areaCoords}" fill="var(--primary)" opacity="0.14" />
-          <polyline points="${coords}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="${P}" y="${H - 2}" font-size="10" fill="var(--muted)">Bugün</text>
-          <text x="${W - P}" y="${H - 2}" text-anchor="end" font-size="10" fill="var(--muted)">${sim.months}. ay</text>
-        </svg>`;
+        const W = 340, H = 125, P = 12, maxV = Math.max(...sim.curve, 1);
+        const pts = sim.curve.map((v, i) => `${(P + (i / (sim.curve.length - 1)) * (W - 2*P)).toFixed(1)},${(H - P - (v / maxV) * (H - 2*P)).toFixed(1)}`).join(' ');
+        lineEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; display:block;"><polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" /><text x="${P}" y="${H-2}" font-size="10" fill="var(--muted)">Bugün</text><text x="${W-P}" y="${H-2}" text-anchor="end" font-size="10" fill="var(--muted)">${sim.months}. ay</text></svg>`;
       }
-    }
 
-    function renderDebts() {
-      const list = document.getElementById('debtsList');
-      if (state.debts.length === 0) {
-        list.innerHTML = `
-          <div class="card empty-state">
-            <div class="empty-icon">💳</div>
-            <h3>Borç Listeniz Boş</h3>
-            <p>Kredi kartı, kredi veya elden borçlarınızı ekleyerek ödeme planınızı oluşturmaya başlayın. Bilgileriniz yalnızca bu cihazda kalır.</p>
-            <div class="empty-actions">
-              <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ İlk Borcunu Ekle</button>
-            </div>
-          </div>`;
-        return;
-      }
-      list.innerHTML = state.debts.map((d) => `
-        <div class="debt-item">
-          <div class="debt-top">
-            <div>
-              <div class="debt-name">${escHtml(d.name)}</div>
-              <div class="debt-meta">${escHtml(d.category)} · Faiz: %${d.monthlyRate}/ay · Vade: Ayın ${d.dueDay}'i</div>
-            </div>
-            <div class="debt-balance">${fmtTL(d.balance)}</div>
-          </div>
-          <div class="debt-actions">
-            <span class="pill pill-teal">Asgari: ${fmtTL(d.minPayment)}</span>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-secondary btn-sm" onclick="openDebtModal('${d.id}')">Düzenle</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteDebt('${d.id}')">Sil</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderPayments() {
-      document.getElementById('activeMonthLabel').textContent = formatMonthKey(state.activeMonth);
-      const monthMap = state.payments[state.activeMonth] || {};
-      const container = document.getElementById('monthlyChecklist');
-      if (state.debts.length === 0) {
-        container.innerHTML = `
-          <div class="card empty-state">
-            <div class="empty-icon">✅</div>
-            <h3>Takip Edilecek Borç Yok</h3>
-            <p>Aylık ödemelerinizi işaretlemek için önce en az bir borç ekleyin.</p>
-            <div class="empty-actions">
-              <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ Borç Ekle</button>
-            </div>
-          </div>`;
-        return;
-      }
-      container.innerHTML = state.debts.map((d) => {
-        const paidAmt = monthMap[d.id];
-        return `
-          <div class="debt-item" style="border-color:${paidAmt ? 'var(--primary)' : 'var(--border)'};">
-            <div class="debt-top">
-              <div>
-                <div class="debt-name">${paidAmt ? '✅ ' : '⏳ '}${escHtml(d.name)}</div>
-                <div class="debt-meta">Son ödeme: Ayın ${d.dueDay}'i · Asgari: ${fmtTL(d.minPayment)}</div>
+      // Debts List
+      const [yy, mm] = state.activeMonth.split('-').map(Number);
+      document.getElementById('activeMonthBadge').textContent = `${MONTHS_TR[mm - 1]} ${yy}`;
+      document.getElementById('debtsList').innerHTML = state.debts.length === 0
+        ? `<div class="card empty-state"><div class="empty-icon">💳</div><h3>Borç Listen Boş</h3><p>Kredi kartı veya kredi ekleyerek takip etmeye başla.</p><button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ İlk Borcunu Ekle</button></div>`
+        : state.debts.map((d) => {
+            const paid = Boolean(mMap[d.id]);
+            const init = Math.max(Number(d.initialBalance || d.balance), Number(d.balance), 1);
+            const prog = Math.round(((init - d.balance) / init) * 100);
+            const dates = d.cutoffDay
+              ? `<span class="pill pill-indigo">Kesim: Ayın ${d.cutoffDay}'i</span><span class="pill pill-amber">Son Ödeme: Ayın ${d.dueDay}'i</span>`
+              : `<span class="pill pill-amber">Son Ödeme: Ayın ${d.dueDay}'i</span>`;
+            const rateTxt = d.ccFullPay ? 'Tamamı ödenecek (Faiz %0)' : `Faiz: %${d.monthlyRate}/ay`;
+            return `<div class="debt-item">
+              <div class="debt-top">
+                <div>
+                  <div class="debt-name">${paid ? '✅ ' : ''}${escHtml(d.name)}</div>
+                  <div class="debt-meta">${escHtml(d.category)} · ${rateTxt}</div>
+                  <div class="debt-dates">${dates}</div>
+                </div>
+                <div class="debt-balance">${fmtTL(d.balance)}</div>
               </div>
-              <div class="debt-balance" style="color:${paidAmt ? 'var(--primary)' : 'var(--text)'};">
-                ${paidAmt ? fmtTL(paidAmt) + ' ödendi' : fmtTL(d.balance)}
+              <div class="progress-wrap" style="margin:2px 0;"><div class="progress-bar" style="width:${prog}%;"></div></div>
+              <div class="debt-actions">
+                <button class="btn ${paid ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="togglePaid('${d.id}')">${paid ? 'Geri Al' : 'Ödedim ✓'}</button>
+                <div style="display:flex; gap:5px;">
+                  <button class="btn btn-secondary btn-sm" onclick="openQuickUpdate('${d.id}')">+ Harcama</button>
+                  <button class="btn btn-secondary btn-sm" onclick="openDebtModal('${d.id}')">Düzenle</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteDebt('${d.id}')">Sil</button>
+                </div>
               </div>
-            </div>
-            <button class="btn ${paidAmt ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="togglePaid('${d.id}')">
-              ${paidAmt ? 'Ödemeyi Geri Al' : 'Bu Ay Ödedim ✓'}
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
+            </div>`;
+          }).join('');
 
-    function renderPlan() {
-      document.getElementById('btnSnowball').classList.toggle('active', state.strategy === 'snowball');
-      document.getElementById('btnAvalanche').classList.toggle('active', state.strategy === 'avalanche');
-      document.getElementById('extraPaymentSlider').value = state.extraPayment;
-      document.getElementById('extraPaymentLabel').textContent = fmtTL(state.extraPayment);
+      // Budget Tab
+      document.getElementById('monthlyIncomeInput').value = state.monthlyIncome > 0 ? state.monthlyIncome : '';
+      document.getElementById('expensesList').innerHTML = state.expenses.length === 0
+        ? '<div style="font-size:12.5px; color:var(--muted);">Henüz sabit gider eklenmedi.</div>'
+        : state.expenses.map((e) => `<div class="rem-row"><span>${escHtml(e.name)}</span><div style="display:flex; align-items:center; gap:8px;"><strong>${fmtTL(e.amount)}</strong><button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">×</button></div></div>`).join('');
 
-      const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
-      document.getElementById('planDuration').textContent = sim.months > 0 ? `${sim.months} ay` : '-';
-      document.getElementById('planInterest').textContent = sim.months > 0 ? fmtTL(sim.totalInterest) : '-';
+      document.getElementById('bsIncome').textContent = fmtTL(budget.income);
+      document.getElementById('bsExpenses').textContent = `-${fmtTL(budget.totalExpenses)}`;
+      document.getElementById('bsMinDebts').textContent = `-${fmtTL(budget.totalMinDebts)}`;
+      const remEl = document.getElementById('bsRemaining');
+      remEl.textContent = fmtTL(budget.remaining);
+      remEl.style.color = budget.remaining >= 0 ? 'var(--primary)' : 'var(--coral)';
 
-      const body = document.getElementById('amortizationBody');
-      if (sim.schedule.length === 0) {
-        const msg = state.debts.length === 0
-          ? 'Planı görmek için önce en az bir borç ekleyin.'
-          : 'Aktif borç kalmadı.';
-        body.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px 8px;">${msg}</td></tr>`;
+      const adviceEl = document.getElementById('budgetAdviceArea');
+      if (budget.income <= 0) {
+        adviceEl.innerHTML = '';
+      } else if (budget.remaining >= 0) {
+        adviceEl.innerHTML = `<div class="alert-box alert-teal"><strong>Harika!</strong> Sabit giderler ve asgari ödemeler sonrası elinde <strong>${fmtTL(budget.remaining)}</strong> kalıyor. <em>Plan</em> sekmesinden bu tutarı borçlarına otomatik dağıtabilirsin.</div>`;
       } else {
-        body.innerHTML = sim.schedule.slice(0, 12).map((r) => `
-          <tr>
-            <td>${r.month}. Ay</td>
-            <td>${fmtTL(r.payment)}</td>
-            <td>${fmtTL(r.principal)}</td>
-            <td>${fmtTL(r.interest)}</td>
-            <td>${fmtTL(r.remaining)}</td>
-          </tr>
-        `).join('');
+        const smallest = [...activeDebts].sort((a,b) => a.balance - b.balance)[0];
+        const suggestion = smallest
+          ? `Öncelikle en düşük bakiyeli <strong>${escHtml(smallest.name)}</strong> (${fmtTL(smallest.balance)}) borcunu kapatmayı hedeflersen aylık <strong>${fmtTL(smallest.minPayment)}</strong> ödeme alanı açılır.`
+          : '';
+        adviceEl.innerHTML = `<div class="alert-box alert-coral"><strong>Nakit Açığı: ${fmtTL(Math.abs(budget.remaining))}</strong><br>Gelirin zorunlu gider + asgarilerin altında kalıyor. ${suggestion}</div>`;
       }
-    }
 
-    function renderAll() {
-      renderMonetizationUI();
-      renderOverview();
-      renderDebts();
-      renderPayments();
       renderPlan();
       document.getElementById('notifyDaysSelect').value = String(state.notifyDaysBefore || 3);
     }
 
-    // Boot
-    applyTheme();
-    renderAll();
-    if (!hasSeenOnboarding()) {
-      openOnboarding(true);
+    function renderPlan() {
+      const budget = getBudgetStats();
+      const extraFromBudget = budget.income > 0 && budget.remaining > 0 ? budget.remaining : 0;
+      const effectiveExtra = state.extraPayment > 0 ? state.extraPayment : extraFromBudget;
+
+      document.getElementById('btnSnowball').classList.toggle('active', state.strategy === 'snowball');
+      document.getElementById('btnAvalanche').classList.toggle('active', state.strategy === 'avalanche');
+      document.getElementById('extraPaymentSlider').value = state.extraPayment;
+      document.getElementById('extraPaymentLabel').textContent = fmtTL(effectiveExtra);
+      document.getElementById('planBudgetNotice').innerHTML = extraFromBudget > 0 && state.extraPayment === 0
+        ? `<div class="alert-box alert-teal" style="margin-bottom:8px;">Bütçenden kalan <strong>${fmtTL(extraFromBudget)}</strong> otomatik olarak ekstra ödeme kabul edildi.</div>`
+        : '';
+
+      const sim = runSimulation(state.debts, state.strategy, effectiveExtra);
+      document.getElementById('planDuration').textContent = sim.months > 0 ? `${sim.months} ay` : '-';
+      document.getElementById('planInterest').textContent = sim.months > 0 ? fmtTL(sim.totalInterest) : '-';
+      document.getElementById('amortizationBody').innerHTML = sim.schedule.length === 0
+        ? '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Aktif borç bulunmuyor.</td></tr>'
+        : sim.schedule.slice(0, 12).map((r) => `<tr><td>${r.month}. Ay</td><td>${fmtTL(r.payment)}</td><td>${fmtTL(r.principal)}</td><td>${fmtTL(r.interest)}</td><td>${fmtTL(r.remaining)}</td></tr>`).join('');
     }
 
+    function openProModal() { openModal('proModal'); }
+    function handlePurchasePro() { window.NativeBridge ? window.NativeBridge.purchasePro() : toast('Android uygulamasında çalışır.'); }
+    function handleRestorePurchases() { window.NativeBridge ? window.NativeBridge.restorePurchases() : toast('Android uygulamasında çalışır.'); }
+    function watchAdForBannerFree() { toast('Ödüllü reklam Android uygulamasında gösterilir.'); }
+    function handleCsvExport() {
+      const budget = getBudgetStats();
+      const extra = state.extraPayment > 0 ? state.extraPayment : Math.max(0, budget.remaining);
+      const sim = runSimulation(state.debts, state.strategy, extra);
+      let csv = '\uFEFFAy;Toplam Ödeme (TL);Anapara (TL);Faiz (TL);Kalan Bakiye (TL)\n';
+      sim.schedule.forEach((r) => { csv += `${r.month};${r.payment.toFixed(2).replace('.',',')};${r.principal.toFixed(2).replace('.',',')};${r.interest.toFixed(2).replace('.',',')};${r.remaining.toFixed(2).replace('.',',')}\n`; });
+      downloadFile(csv, 'borc-odeme-plani.csv', 'text/csv;charset=utf-8;');
+      toast('CSV indirildi!');
+    }
+    function downloadFile(content, filename, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename; a.click();
+    }
+    function exportJsonBackup() { downloadFile(JSON.stringify(state, null, 2), `borc-yedek-${currentMonthKey()}.json`, 'application/json'); toast('Yedek indirildi'); }
+    function importJsonBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(r.result) }; saveState(); applyTheme(); renderAll(); toast('Yedek yüklendi'); } catch { toast('Geçersiz dosya'); } };
+      r.readAsText(f);
+    }
+    function resetAllData() { if (confirm('Tüm veriler silinsin mi?')) { localStorage.removeItem(STORE_KEY); state = structuredClone(DEFAULT_STATE); saveState(); renderAll(); toast('Sıfırlandı'); } }
+
+    applyTheme();
+    renderAll();
     if (window.NativeBridge) {
-      window.NativeBridge.onStateChange((st) => {
-        bridgeStatus = st;
-        renderMonetizationUI();
-      });
-      window.NativeBridge.init().then((st) => {
-        bridgeStatus = st;
-        renderAll();
-        if (st.isNative) {
-          window.NativeBridge.syncDebtReminders(state.debts, state.notifyDaysBefore).catch(() => {});
-        }
-      });
+      window.NativeBridge.init().then((st) => { bridgeStatus = st; renderAll(); });
     }
   </script>
 </body>
