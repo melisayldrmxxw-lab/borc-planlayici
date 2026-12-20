@@ -1,0 +1,15 @@
+{
+  "appId": "com.ornek.borcplanlayici",
+  "appName": "Borç Planlayıcı",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0F172A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#0D9488"
+    }
+  }
+}

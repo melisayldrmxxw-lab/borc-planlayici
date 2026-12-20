@@ -1,0 +1,4 @@
+# Bu dosyayı KENDİ alan adınızın kök dizininde /app-ads.txt olarak yayınlayın
+# Örnek: https://sizin-alanadiniz.com/app-ads.txt
+# AdMob panelinizdeki Yayıncı Kimliğinizi (pub-XXXXXXXXXXXXXXXX) aşağıya yapıştırın:
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

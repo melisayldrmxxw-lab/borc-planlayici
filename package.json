@@ -1,0 +1,23 @@
+{
+  "name": "borc-planlayici",
+  "version": "1.0.0",
+  "description": "Cevrimdisi, gizlilik odakli Turkce Borc Planlayici (AdMob + Tek Seferlik Reklamsiz Pro)",
+  "private": true,
+  "scripts": {
+    "build:bridge": "esbuild src/native-bridge.js --bundle --format=iife --global-name=BorcNativeBundle --platform=browser --target=es2020 --minify --outfile=www/native-bridge.js",
+    "build": "npm run build:bridge",
+    "cap:sync": "npx cap sync android",
+    "configure:android": "node scripts/configure-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/local-notifications": "^8.3.0",
+    "@capacitor-community/admob": "^8.2.1",
+    "capacitor-plugin-cdv-purchase": "^13.17.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.0",
+    "esbuild": "^0.25.0"
+  }
+}
