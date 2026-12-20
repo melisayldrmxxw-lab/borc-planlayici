@@ -1,0 +1,113 @@
+name: Android Derle (APK / Play Store AAB)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_target:
+        description: 'Derleme türü (telefon testi için debug_apk, Play Store için release_aab)'
+        required: true
+        type: choice
+        default: debug_apk
+        options:
+          - debug_apk
+          - release_aab
+      version_code:
+        description: 'Sürüm numarası (Play Store her yüklemede artırılmalı: 1, 2, 3...)'
+        required: true
+        default: '1'
+      version_name:
+        description: 'Kullanıcıya görünen sürüm (ör. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: JDK 21 (Temurin) kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: npm bağımlılıklarını yükle
+        run: npm install --no-audit --no-fund
+
+      - name: Native köprüyü (AdMob + Play Billing + Bildirim) paketle
+        run: npm run build:bridge
+
+      - name: Android (Capacitor 8) projesini oluştur ve senkronize et
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: AndroidManifest, ikonlar, API 36 ve imzalama ayarlarını uygula
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          APP_VERSION_CODE: ${{ inputs.version_code }}
+          APP_VERSION_NAME: ${{ inputs.version_name }}
+        run: node scripts/configure-android.mjs
+
+      - name: Debug APK derle (kendi telefonunda hemen test etmek için)
+        if: inputs.build_target == 'debug_apk'
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Debug APK çıktısını yükle
+        if: inputs.build_target == 'debug_apk'
+        uses: actions/upload-artifact@v4
+        with:
+          name: borc-planlayici-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: İmzalı Keystore dosyasını hazırla (Release AAB)
+        if: inputs.build_target == 'release_aab'
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          K_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KS_PASS" ] || [ -z "$K_ALIAS" ] || [ -z "$K_PASS" ]; then
+            echo "::error::Release AAB için GitHub Secrets eksik! ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS ve ANDROID_KEY_PASSWORD tanımlanmalı. Ayrıntı için README_TR.md dosyasına bakın."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 --decode > "${{ runner.temp }}/release.jks"
+          echo "keystore_path=${{ runner.temp }}/release.jks" >> "$GITHUB_OUTPUT"
+
+      - name: İmzalı Release AAB derle (Google Play Store için)
+        if: inputs.build_target == 'release_aab'
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_path }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --stacktrace
+
+      - name: İmzalı Release AAB çıktısını yükle
+        if: inputs.build_target == 'release_aab'
+        uses: actions/upload-artifact@v4
+        with:
+          name: borc-planlayici-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+      - name: Geçici keystore dosyasını temizle
+        if: always() && inputs.build_target == 'release_aab'
+        run: rm -f "${{ runner.temp }}/release.jks"
