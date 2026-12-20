@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
   <title>Borç Planlayıcı</title>
-  <style>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=gFb4yILAAXgTfKIyeOLXjTozsntRv-kkcDP2bCfb5BnPIYsoYn2r29jdwRXcIbjEh_9R-xE8ZcrAFY8dRcaTr-_6lfGQ_FjTukp4CG4HMYN8tWla1FqgxX1rjf2lw1cH912VMFFH4QCGhTQoF4YHRAwF4_n0yVyQPOX5Ev-bev96xhEGnoEr-Qh-TlJjBTcsxKfrJGICgG3G-OGqIt2tJVowi_tPHSiu0yAjzUdMUEK15RB-j8tfG-UbYgTa-xVTUlw0sYz3TBz1wpVao93ErAq6qGgsfVuLXUxOumDHdr2cwjhPNR6XrEIk9oc_IiI0" charset="UTF-8"></script><style>
     :root {
       --bg: #F4F7F6;
       --surface: #FFFFFF;
@@ -411,6 +411,171 @@
     .legend-list { flex: 1; min-width: 150px; }
     .legend-item { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; gap: 8px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 22px 16px;
+    }
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+    html.dark .empty-icon { color: var(--primary); }
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .empty-state p {
+      margin: 0 auto 14px;
+      max-width: 300px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .empty-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* First-launch Onboarding Guide */
+    .onboarding-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + var(--ad-banner-height) + 16px);
+    }
+    .onboarding-backdrop.open { display: flex; }
+
+    .onboarding-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: obPop 0.22s ease;
+    }
+    @keyframes obPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ob-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ob-skip {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .ob-skip:active { background: var(--surface-2); }
+
+    .ob-visual {
+      width: 74px;
+      height: 74px;
+      margin: 2px auto 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      border: 1px solid var(--border);
+    }
+    .ob-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .ob-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: center;
+      color: var(--muted);
+    }
+    .ob-highlights {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .ob-highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ob-highlight-dot {
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .ob-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .ob-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .ob-dot.active {
+      width: 24px;
+      background: var(--primary);
+    }
+    .ob-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .ob-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -434,6 +599,16 @@
       <div id="freeAdStrip" class="ad-status-strip" style="display:none;">
         <span id="adStripText">Ücretsiz sürüm (reklam destekli)</span>
         <button class="btn btn-amber btn-sm" onclick="watchAdForBannerFree()">Reklam İzle · 24s Bannersız</button>
+      </div>
+
+      <div id="emptyOverviewCard" class="card empty-state" style="display:none;">
+        <div class="empty-icon">✨</div>
+        <h3>Henüz Borç Eklenmedi</h3>
+        <p>Tüm verileriniz yalnızca bu telefonda saklanır. İlk borcunuzu ekleyerek ödeme planınızı ve grafiklerinizi oluşturun.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ İlk Borcunu Ekle</button>
+          <button class="btn btn-secondary btn-sm" onclick="openOnboarding(true)">Rehberi Gör</button>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -538,9 +713,9 @@
         <div class="range-row">
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
             <span>Aylık Ekstra Ödeme</span>
-            <span id="extraPaymentLabel" style="color:var(--primary);">1.500 ₺</span>
+            <span id="extraPaymentLabel" style="color:var(--primary);">0 ₺</span>
           </div>
-          <input id="extraPaymentSlider" type="range" min="0" max="25000" step="250" value="1500" oninput="onExtraChange(this.value)" />
+          <input id="extraPaymentSlider" type="range" min="0" max="25000" step="250" value="0" oninput="onExtraChange(this.value)" />
         </div>
 
         <div class="kpi-grid" style="margin-bottom:0;">
@@ -633,6 +808,13 @@
             <span>Google Takvim'e ödeme günlerini aktar</span>
           </div>
           <button class="btn btn-secondary btn-sm" onclick="exportIcs()">.ics İndir</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Kullanım Rehberi</strong>
+            <span>İlk açılıştaki yol göstericiyi tekrar aç</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openOnboarding(true)">Rehberi Aç</button>
         </div>
       </div>
 
@@ -780,28 +962,192 @@
     </div>
   </div>
 
+  <!-- ONBOARDING GUIDE MODAL -->
+  <div id="onboardingModal" class="onboarding-backdrop" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+    <div class="onboarding-card">
+      <div class="ob-top">
+        <span class="pill pill-teal" id="obStepBadge">Adım 1 / 4</span>
+        <button type="button" class="ob-skip" id="obSkipBtn" onclick="closeOnboarding(false)">Atla</button>
+      </div>
+      <div class="ob-visual" id="obIcon" aria-hidden="true">🔒</div>
+      <h3 class="ob-title" id="obTitle"></h3>
+      <p class="ob-desc" id="obDesc"></p>
+      <div class="ob-highlights" id="obHighlights"></div>
+      <div class="ob-dots" id="obDots" aria-hidden="true"></div>
+      <div id="obActionsArea"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <!-- Native Köprü (GitHub Actions tarafından esbuild ile üretilir; tarayıcıda yoksa sessizce web modunda çalışır) -->
   <script src="native-bridge.js" onerror="console.log('Web önizleme modunda çalışıyor.')"></script>
   <script>
-    const STORE_KEY = 'borc_planlayici_v1';
+    const STORE_KEY = 'borc_planlayici_v2';
+    const ONBOARDING_KEY = 'borc_planlayici_onboarding_v1';
     const MONTHS_TR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
     const CHART_COLORS = ['#0D9488','#F59E0B','#E11D48','#3B82F6','#8B5CF6','#10B981'];
 
     const DEFAULT_STATE = {
-      debts: [
-        { id: 'd1', name: 'Banka Kredi Kartı', category: 'Kredi Kartı', balance: 28500, initialBalance: 42000, monthlyRate: 4.25, minPayment: 5700, dueDay: 24 },
-        { id: 'd2', name: 'İhtiyaç Kredisi', category: 'İhtiyaç Kredisi', balance: 64000, initialBalance: 90000, monthlyRate: 3.49, minPayment: 6850, dueDay: 15 },
-        { id: 'd3', name: 'Aile / Elden Borç', category: 'Elden / Aile', balance: 12000, initialBalance: 15000, monthlyRate: 0, minPayment: 2000, dueDay: 5 },
-      ],
-      payments: {}, // { '2026-12': { 'd1': 5700 } }
+      debts: [],
+      payments: {},
       strategy: 'avalanche',
-      extraPayment: 1500,
+      extraPayment: 0,
       darkMode: false,
       notifyDaysBefore: 3,
       activeMonth: currentMonthKey(),
     };
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ---------------------------------------------------------------------
+    // First-launch Onboarding Guide
+    // ---------------------------------------------------------------------
+    const ONBOARDING_STEPS = [
+      {
+        icon: "🔒",
+        title: "Borç Planlayıcı'ya Hoş Geldiniz",
+        desc: "Tüm borçlarınızı tek ekranda düzenleyin ve size en uygun ödeme planını çıkarın. Üyelik veya banka girişi gerekmez.",
+        highlights: [
+          "Girdiğiniz finansal veriler yalnızca bu telefonda saklanır.",
+          "İnternet bağlantısı olmadan da kesintisiz çalışır.",
+          "İsterseniz sağ üstteki Atla butonuyla hemen geçebilirsiniz.",
+        ],
+      },
+      {
+        icon: "💳",
+        title: "Borçlarınızı Ekleyin",
+        desc: "Uygulama sıfır borçla başlar. Borçlar sekmesinden kendi kredi kartı, kredi veya elden borçlarınızı saniyeler içinde ekleyin.",
+        highlights: [
+          "Kalan bakiye, aylık faiz oranı ve asgari ödemeyi girin.",
+          "Her borç için ayın 1–28'i arasında son ödeme günü belirleyin.",
+          "Eklediğiniz kayıtları istediğiniz zaman düzenleyin veya silin.",
+        ],
+      },
+      {
+        icon: "📈",
+        title: "Kartopu mu, Çığ mı?",
+        desc: "Plan sekmesinde ödeme stratejinizi seçerek toplam faizi ve borcunuzun biteceği ayı anında karşılaştırın.",
+        highlights: [
+          "Kartopu: Önce en küçük bakiyeli borcu bitirerek motivasyon kazanın.",
+          "Çığ: Önce en yüksek faizli borca odaklanarak toplam faizi azaltın.",
+          "Aylık ekstra ödeme kaydırıcısını oynatarak farkı canlı görün.",
+        ],
+      },
+      {
+        icon: "✅",
+        title: "Takip Edin ve Yedekleyin",
+        desc: "Her ay yaptığınız ödemeleri işaretleyin, kalan bakiyeniz otomatik güncellensin ve hatırlatıcılarla vade kaçırmayın.",
+        highlights: [
+          "Ödedim sekmesinden aylık ödemelerinizi tek dokunuşla işaretleyin.",
+          "Özet sekmesinden ilerleme çubuğunu ve borç grafiklerini izleyin.",
+          "Ayarlar'dan bildirim süresini, temayı ve JSON yedeğinizi yönetin.",
+        ],
+      },
+    ];
+
+    let obStep = 0;
+
+    function hasSeenOnboarding() {
+      try {
+        return localStorage.getItem(ONBOARDING_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function markOnboardingDone() {
+      try {
+        localStorage.setItem(ONBOARDING_KEY, '1');
+      } catch {
+        // Depolama erişilemiyorsa sessizce devam et
+      }
+    }
+
+    function renderOnboardingStep() {
+      const total = ONBOARDING_STEPS.length;
+      const item = ONBOARDING_STEPS[obStep];
+      document.getElementById('obStepBadge').textContent = `Adım ${obStep + 1} / ${total}`;
+      document.getElementById('obIcon').textContent = item.icon;
+      document.getElementById('obTitle').textContent = item.title;
+      document.getElementById('obDesc').textContent = item.desc;
+
+      document.getElementById('obHighlights').innerHTML = item.highlights
+        .map((txt) => `<div class="ob-highlight-item"><span class="ob-highlight-dot">•</span><span>${escHtml(txt)}</span></div>`)
+        .join('');
+
+      document.getElementById('obDots').innerHTML = ONBOARDING_STEPS
+        .map((_, idx) => `<span class="ob-dot${idx === obStep ? ' active' : ''}"></span>`)
+        .join('');
+
+      const actionsEl = document.getElementById('obActionsArea');
+      if (obStep < total - 1) {
+        const backBtn = obStep > 0
+          ? '<button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>'
+          : '';
+        actionsEl.innerHTML = `<div class="ob-actions">${backBtn}<button type="button" class="btn btn-primary" style="flex:1;" onclick="nextOnboardingStep()">İleri</button></div>`;
+      } else if (state.debts.length === 0) {
+        actionsEl.innerHTML = `
+          <div class="ob-actions-stack">
+            <button type="button" class="btn btn-primary btn-block" onclick="closeOnboarding(true)">+ İlk Borcumu Ekle</button>
+            <div class="ob-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>
+              <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeOnboarding(false)">Başla</button>
+            </div>
+          </div>`;
+      } else {
+        actionsEl.innerHTML = `
+          <div class="ob-actions">
+            <button type="button" class="btn btn-secondary" onclick="prevOnboardingStep()">Geri</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeOnboarding(false)">Tamam</button>
+          </div>`;
+      }
+    }
+
+    function openOnboarding(force = false) {
+      if (!force && hasSeenOnboarding()) return;
+      obStep = 0;
+      renderOnboardingStep();
+      document.getElementById('onboardingModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function nextOnboardingStep() {
+      if (obStep < ONBOARDING_STEPS.length - 1) {
+        obStep += 1;
+        renderOnboardingStep();
+      }
+    }
+
+    function prevOnboardingStep() {
+      if (obStep > 0) {
+        obStep -= 1;
+        renderOnboardingStep();
+      }
+    }
+
+    function closeOnboarding(goToAddDebt = false) {
+      markOnboardingDone();
+      document.getElementById('onboardingModal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (goToAddDebt) {
+        switchTab('debts');
+        openDebtModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('onboardingModal').classList.contains('open')) {
+        closeOnboarding(false);
+      }
+    });
 
     function currentMonthKey() {
       const now = new Date();
@@ -1133,6 +1479,10 @@
     }
 
     async function handleCsvExport() {
+      if (state.debts.filter((d) => Number(d.balance) > 0).length === 0) {
+        toast('Dışa aktarmak için önce en az bir aktif borç ekleyin.');
+        return;
+      }
       const doExport = () => {
         const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
         let csv = '\uFEFFAy;Toplam Ödeme (TL);Anapara (TL);Faiz (TL);Kalan Bakiye (TL)\n';
@@ -1200,6 +1550,10 @@
     }
 
     function exportIcs() {
+      if (state.debts.filter((d) => Number(d.balance) > 0).length === 0) {
+        toast('Takvime eklenecek aktif borç bulunmuyor.');
+        return;
+      }
       const now = new Date();
       let lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BorcPlanlayici//TR'];
       state.debts.forEach((d) => {
@@ -1248,8 +1602,9 @@
       if (!confirm('Telefondaki tüm borç ve ödeme verileri kalıcı olarak silinsin mi?')) return;
       localStorage.removeItem(STORE_KEY);
       state = structuredClone(DEFAULT_STATE);
+      saveState();
       renderAll();
-      toast('Veriler sıfırlandı ve örnek veriler yüklendi.');
+      toast('Tüm veriler sıfırlandı.');
     }
 
     // ---------------------------------------------------------------------
@@ -1303,17 +1658,25 @@
       const paidMonth = Object.values(monthMap).reduce((s, v) => s + Number(v), 0);
       const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
 
+      const hasDebts = state.debts.length > 0;
+      const emptyCard = document.getElementById('emptyOverviewCard');
+      if (emptyCard) emptyCard.style.display = hasDebts ? 'none' : 'block';
+
       document.getElementById('kpiTotalDebt').textContent = fmtTL(totalBal);
       document.getElementById('kpiDebtCount').textContent = `${state.debts.filter(d => d.balance > 0).length} aktif borç`;
       document.getElementById('kpiPaidMonth').textContent = fmtTL(paidMonth);
       document.getElementById('kpiMonthTarget').textContent = `Hedef: ${fmtTL(minMonthly + paidMonth)}`;
       document.getElementById('kpiMinMonthly').textContent = fmtTL(minMonthly);
-      document.getElementById('kpiPayoffMonths').textContent = sim.months > 0 ? `${sim.months} ay` : 'Tamam!';
-      if (sim.months > 0) {
+      if (!hasDebts) {
+        document.getElementById('kpiPayoffMonths').textContent = '-';
+        document.getElementById('kpiPayoffDate').textContent = 'Borç ekleyince hesaplanır';
+      } else if (sim.months > 0) {
+        document.getElementById('kpiPayoffMonths').textContent = `${sim.months} ay`;
         const end = new Date();
         end.setMonth(end.getMonth() + sim.months);
         document.getElementById('kpiPayoffDate').textContent = `${MONTHS_TR[end.getMonth()]} ${end.getFullYear()}`;
       } else {
+        document.getElementById('kpiPayoffMonths').textContent = 'Tamam!';
         document.getElementById('kpiPayoffDate').textContent = 'Borç kalmadı';
       }
 
@@ -1327,8 +1690,10 @@
       const today = new Date().getDate();
       const remArea = document.getElementById('upcomingRemindersList');
       const activeDebts = state.debts.filter((d) => d.balance > 0);
-      if (activeDebts.length === 0) {
-        remArea.innerHTML = '<div style="font-size:13px; color:var(--muted);">Tebrikler! Aktif borcunuz bulunmuyor.</div>';
+      if (!hasDebts) {
+        remArea.innerHTML = '<div style="font-size:13px; color:var(--muted);">Borç eklediğinizde yaklaşan vade tarihleri burada görünür.</div>';
+      } else if (activeDebts.length === 0) {
+        remArea.innerHTML = '<div style="font-size:13px; color:var(--muted);">Tebrikler! Aktif borcunuz kalmadı.</div>';
       } else {
         remArea.innerHTML = activeDebts
           .map((d) => ({ ...d, diff: d.dueDay - today, paid: Boolean(monthMap[d.id]) }))
@@ -1339,15 +1704,17 @@
             if (d.paid) badge = `<span class="pill pill-teal">✓ Ödendi</span>`;
             else if (d.diff < 0) badge = `<span class="pill pill-coral">Gecikmiş (${Math.abs(d.diff)}g)</span>`;
             else if (d.diff <= state.notifyDaysBefore) badge = `<span class="pill pill-amber">${d.diff === 0 ? 'Bugün!' : d.diff + ' gün kaldı'}</span>`;
-            return `<div class="rem-row"><div><strong>${d.name}</strong><div style="font-size:11px; color:var(--muted);">Asgari: ${fmtTL(d.minPayment)}</div></div>${badge}</div>`;
+            return `<div class="rem-row"><div><strong>${escHtml(d.name)}</strong><div style="font-size:11px; color:var(--muted);">Asgari: ${fmtTL(d.minPayment)}</div></div>${badge}</div>`;
           })
           .join('');
       }
 
       // Donut SVG
       const donutEl = document.getElementById('donutChartArea');
-      if (totalBal <= 0) {
-        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Grafik için borç ekleyin.</div>';
+      if (!hasDebts) {
+        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Borç dağılım grafiği ilk borcunuzu eklediğinizde burada oluşur.</div>';
+      } else if (totalBal <= 0) {
+        donutEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Aktif borç bakiyesi kalmadı.</div>';
       } else {
         const radius = 52;
         const circ = 2 * Math.PI * radius;
@@ -1360,7 +1727,7 @@
           const col = CHART_COLORS[i % CHART_COLORS.length];
           slices += `<circle cx="70" cy="70" r="${radius}" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 70 70)" />`;
           offset += dash;
-          legend += `<div class="legend-item"><span><span class="legend-dot" style="background:${col};"></span>${d.name}</span><strong>%${Math.round(frac * 100)}</strong></div>`;
+          legend += `<div class="legend-item"><span><span class="legend-dot" style="background:${col};"></span>${escHtml(d.name)}</span><strong>%${Math.round(frac * 100)}</strong></div>`;
         });
         donutEl.innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140">${slices}<text x="70" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">Toplam</text><text x="70" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">${Math.round(totalBal/1000)}B ₺</text></svg><div class="legend-list">${legend}</div>`;
       }
@@ -1369,7 +1736,9 @@
       const lineEl = document.getElementById('lineChartArea');
       const pts = sim.curve;
       if (pts.length < 2) {
-        lineEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Simülasyon verisi yok.</div>';
+        lineEl.innerHTML = hasDebts
+          ? '<div style="font-size:13px; color:var(--muted);">Aktif borç bakiyesi bulunmuyor.</div>'
+          : '<div style="font-size:13px; color:var(--muted);">Borç azalma eğrisi ilk borcunuzu eklediğinizde burada görünür.</div>';
       } else {
         const W = 340, H = 135, P = 14;
         const maxVal = Math.max(...pts, 1);
@@ -1391,15 +1760,23 @@
     function renderDebts() {
       const list = document.getElementById('debtsList');
       if (state.debts.length === 0) {
-        list.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Henüz borç eklemediniz. Sağ üstteki <strong>+ Borç Ekle</strong> butonuna dokunun.</div>';
+        list.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">💳</div>
+            <h3>Borç Listeniz Boş</h3>
+            <p>Kredi kartı, kredi veya elden borçlarınızı ekleyerek ödeme planınızı oluşturmaya başlayın. Bilgileriniz yalnızca bu cihazda kalır.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ İlk Borcunu Ekle</button>
+            </div>
+          </div>`;
         return;
       }
       list.innerHTML = state.debts.map((d) => `
         <div class="debt-item">
           <div class="debt-top">
             <div>
-              <div class="debt-name">${d.name}</div>
-              <div class="debt-meta">${d.category} · Faiz: %${d.monthlyRate}/ay · Vade: Ayın ${d.dueDay}'i</div>
+              <div class="debt-name">${escHtml(d.name)}</div>
+              <div class="debt-meta">${escHtml(d.category)} · Faiz: %${d.monthlyRate}/ay · Vade: Ayın ${d.dueDay}'i</div>
             </div>
             <div class="debt-balance">${fmtTL(d.balance)}</div>
           </div>
@@ -1419,7 +1796,15 @@
       const monthMap = state.payments[state.activeMonth] || {};
       const container = document.getElementById('monthlyChecklist');
       if (state.debts.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Borç listesi boş.</div>';
+        container.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">✅</div>
+            <h3>Takip Edilecek Borç Yok</h3>
+            <p>Aylık ödemelerinizi işaretlemek için önce en az bir borç ekleyin.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDebtModal()">+ Borç Ekle</button>
+            </div>
+          </div>`;
         return;
       }
       container.innerHTML = state.debts.map((d) => {
@@ -1428,7 +1813,7 @@
           <div class="debt-item" style="border-color:${paidAmt ? 'var(--primary)' : 'var(--border)'};">
             <div class="debt-top">
               <div>
-                <div class="debt-name">${paidAmt ? '✅ ' : '⏳ '}${d.name}</div>
+                <div class="debt-name">${paidAmt ? '✅ ' : '⏳ '}${escHtml(d.name)}</div>
                 <div class="debt-meta">Son ödeme: Ayın ${d.dueDay}'i · Asgari: ${fmtTL(d.minPayment)}</div>
               </div>
               <div class="debt-balance" style="color:${paidAmt ? 'var(--primary)' : 'var(--text)'};">
@@ -1451,11 +1836,14 @@
 
       const sim = runSimulation(state.debts, state.strategy, state.extraPayment);
       document.getElementById('planDuration').textContent = sim.months > 0 ? `${sim.months} ay` : '-';
-      document.getElementById('planInterest').textContent = fmtTL(sim.totalInterest);
+      document.getElementById('planInterest').textContent = sim.months > 0 ? fmtTL(sim.totalInterest) : '-';
 
       const body = document.getElementById('amortizationBody');
       if (sim.schedule.length === 0) {
-        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Aktif borç yok</td></tr>';
+        const msg = state.debts.length === 0
+          ? 'Planı görmek için önce en az bir borç ekleyin.'
+          : 'Aktif borç kalmadı.';
+        body.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px 8px;">${msg}</td></tr>`;
       } else {
         body.innerHTML = sim.schedule.slice(0, 12).map((r) => `
           <tr>
@@ -1481,6 +1869,9 @@
     // Boot
     applyTheme();
     renderAll();
+    if (!hasSeenOnboarding()) {
+      openOnboarding(true);
+    }
 
     if (window.NativeBridge) {
       window.NativeBridge.onStateChange((st) => {
